@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile, education } from '../data/profile';
+---
+<BaseLayout title="About" description="Academic background and research profile of Mashiyat Zahir Sudha.">
+  <section class="page-intro container"><span class="eyebrow">Profile / About</span><h1 class="serif">A little about<br /><em>my academic path.</em></h1><p>{profile.intro}</p></section>
+  <section class="section"><div class="narrow prose"><h2 class="serif">Academic profile</h2><p>I am a Computer Science and Engineering graduate of {profile.affiliation}. My interests center on computer vision and deep learning, with a focus on visual recognition problems in Bangla handwriting and medical imaging.</p><p>I am interested in research that connects thoughtful model design with careful experimental evaluation. My work explores multi-stage feature learning, attention-related methods, image segmentation, and recognition.</p><h2 class="serif">Education</h2>{education.map((item) => <div class="edu"><span class="eyebrow">{item.period}</span><h3>{item.degree}</h3><p>{item.organization}</p></div>)}</div></section>
+</BaseLayout>
+<style>
+ .page-intro { padding-block: 5.4rem 4.5rem; }
+ .page-intro h1 { margin: 1rem 0; font-size: clamp(3rem, 7vw, 5rem); line-height: 1.03; }
+ .page-intro h1 em { color: var(--accent); font-weight: 400; }
+ .page-intro > p { max-width: 670px; color: var(--muted); font-size: 1.1rem; }
+ .prose { color: var(--muted); }
+ .prose h2 { margin: 0 0 .7rem; color: var(--text); font-size: 2rem; }
+ .prose h2:not(:first-child) { margin-top: 3rem; }
+ .prose p { max-width: 720px; }
+ .edu { margin-top: 1.2rem; padding: 1.2rem 1.4rem; border-left: 2px solid var(--accent); background: var(--surface); }
+ .edu h3 { margin: .35rem 0 0; color: var(--text); font-size: 1.1rem; }
+ .edu p { margin: .2rem 0 0; }
+</style>

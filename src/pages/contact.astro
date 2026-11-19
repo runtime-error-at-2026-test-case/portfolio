@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+const profiles = [
+  { name: 'GitHub', href: profile.github },
+  { name: 'LinkedIn', href: profile.linkedin },
+  { name: 'Google Scholar', href: profile.scholar },
+].filter((item) => item.href);
+---
+<BaseLayout title="Contact" description="Professional contact information for Mashiyat Zahir Sudha.">
+  <section class="contact-page container"><span class="eyebrow">Contact / Collaboration</span><h1 class="serif">Let’s start a<br /><em>conversation.</em></h1><p class="lead">I welcome conversations about research, academic opportunities, and collaboration in computer vision and deep learning.</p>
+    {profile.email && <a class="email" href={`mailto:${profile.email}`}>{profile.email} <span aria-hidden="true">↗</span></a>}
+    {profiles.length > 0 && <div class="profile-links">{profiles.map((item) => <a href={item.href} target="_blank" rel="noreferrer">{item.name} ↗</a>)}</div>}
+    {!profile.email && profiles.length === 0 && <div class="contact-note"><span class="eyebrow">Professional contact</span><p>Email and academic profile links will be added here when confirmed.</p></div>}
+  </section>
+</BaseLayout>
+<style>
+ .contact-page { min-height: 65vh; padding-block: 6rem; }
+ h1 { margin: 1rem 0; font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1.02; }
+ h1 em { color: var(--accent); font-weight: 400; }
+ .lead { max-width: 590px; color: var(--muted); font-size: 1.1rem; }
+ .email { display: inline-block; margin-top: 1rem; color: var(--accent); font-size: 1.2rem; font-weight: 600; }
+ .profile-links { display: flex; gap: 1.5rem; margin-top: 1rem; }
+ .contact-note { max-width: 510px; margin-top: 2.2rem; padding: 1rem 1.2rem; border-left: 2px solid var(--accent); background: var(--surface); }
+ .contact-note p { margin: .25rem 0 0; color: var(--muted); }
+</style>

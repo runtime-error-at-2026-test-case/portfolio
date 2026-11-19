@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { sitePath } from '../utils/urls';
+const { title = profile.name, description = 'Academic and research portfolio of Mashiyat Zahir Sudha.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const routePath = base && Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname;
+const canonical = new URL(sitePath(routePath), Astro.site ?? Astro.url);
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href={sitePath('favicon.svg')} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title} · Academic Portfolio</title>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        const theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+      const setTheme = (theme: string) => {
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101820' : '#ffffff');
+        themeButton?.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        themeButton?.setAttribute('aria-pressed', String(theme === 'dark'));
+      };
+      setTheme(document.documentElement.dataset.theme || 'light');
+      themeButton?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+      menuButton?.addEventListener('click', () => {
+        const open = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!open));
+        menuButton.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+        mobileMenu?.classList.toggle('is-open', !open);
+      });
+      mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        mobileMenu.classList.remove('is-open');
+        menuButton?.setAttribute('aria-expanded', 'false');
+        menuButton?.setAttribute('aria-label', 'Open navigation');
+      }));
+    </script>
+  </body>
+</html>

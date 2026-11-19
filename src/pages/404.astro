@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../utils/urls';
+---
+<BaseLayout title="Page not found" description="The requested page could not be found.">
+  <section class="container not-found"><span class="eyebrow">404 / Not found</span><h1 class="serif">This page isn’t<br /><em>in the archive.</em></h1><a href={sitePath()} class="home-link">Return to home ↗</a></section>
+</BaseLayout>
+<style>
+ .not-found { min-height: 65vh; padding-block: 6rem; }
+ h1 { margin: 1rem 0 2rem; font-size: clamp(3rem, 7vw, 5rem); line-height: 1.05; }
+ h1 em { color: var(--accent); font-weight: 400; }
+ .home-link { color: var(--accent); font-weight: 650; }
+</style>

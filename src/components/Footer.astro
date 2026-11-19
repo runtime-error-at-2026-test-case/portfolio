@@ -1,0 +1,21 @@
+---
+import { profile } from '../data/profile';
+import { sitePath } from '../utils/urls';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer-inner">
+    <div><p class="footer-name">{profile.name}</p><p class="footer-note">Academic portfolio · {profile.affiliation}</p></div>
+    <div class="footer-links"><a href={sitePath()}>Home</a><a href={sitePath('research/')}>Research</a><a href={sitePath('projects/')}>Projects</a><a href={sitePath('contact/')}>Contact</a></div>
+    <p class="copyright">© {year} · Built for the open web</p>
+  </div>
+</footer>
+<style>
+  .footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.2rem; }
+  .footer-name { margin: 0; font: 1.1rem var(--serif); }
+  .footer-note, .copyright { margin: .15rem 0 0; color: var(--muted); font-size: .75rem; }
+  .footer-links { display: flex; gap: 1.1rem; color: var(--muted); font-size: .8rem; }
+  .footer-links a { text-decoration: none; }
+  @media (max-width: 600px) { .footer-inner { align-items: start; flex-direction: column; } }
+</style>

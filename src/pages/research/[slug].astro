@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/profile';
+import { sitePath } from '../../utils/urls';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<BaseLayout title={project.title} description={project.summary}>
+  <article class="container detail">
+    <a class="back" href={sitePath('research/')}>← Research overview</a>
+    <p class="eyebrow">Research project / {project.category}</p>
+    <h1 class="serif">{project.title}</h1>
+    <p class="lead">{project.summary}</p>
+    <div class="details-grid"><section><span class="eyebrow">Research focus</span><h2 class="serif">Overview</h2><p>{project.summary}</p><p>This project summary reflects the currently available design material. Detailed experimental results, publication status, and supporting resources will be added when verified.</p></section><aside><div class="detail-row"><span class="eyebrow">Methods</span><div class="tags">{project.methods.map((method) => <span class="tag">{method}</span>)}</div></div>{project.dataset && <div class="detail-row"><span class="eyebrow">Dataset noted</span><p>{project.dataset}</p></div>}</aside></div>
+  </article>
+</BaseLayout>
+<style>
+ .detail { padding-block: 3rem 6rem; }
+ .back { color: var(--muted); font-size: .84rem; text-decoration: none; }
+ .detail > .eyebrow { margin-top: 3.5rem; }
+ h1 { max-width: 850px; margin: .8rem 0 1rem; font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.03; }
+ .lead { max-width: 730px; color: var(--muted); font-size: 1.15rem; }
+ .details-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 5rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+ h2 { margin: .5rem 0; font-size: 2rem; }
+ .details-grid p { color: var(--muted); }
+ .detail-row { padding: 0 0 1.4rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+ .detail-row p { margin-bottom: 0; }
+ .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+ @media(max-width:700px) { .details-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+</style>

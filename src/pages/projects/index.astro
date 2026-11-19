@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/profile';
+---
+<BaseLayout title="Research projects" description="Selected research projects in Bangla handwritten character recognition and medical image analysis.">
+  <section class="page-intro container"><span class="eyebrow">Research archive</span><h1 class="serif">Selected research<br /><em>projects.</em></h1><p>Project summaries provide a concise view of the research questions, methods, and datasets currently described in my portfolio.</p></section>
+  <section class="section"><div class="container"><div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div></div></section>
+</BaseLayout>
+<style>
+ .page-intro { padding-block: 5.4rem 4.5rem; }
+ .page-intro h1 { margin: 1rem 0; font-size: clamp(3rem, 7vw, 5rem); line-height: 1.03; }
+ .page-intro h1 em { color: var(--accent); font-weight: 400; }
+ .page-intro > p { max-width: 690px; color: var(--muted); font-size: 1.1rem; }
+ .project-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+ .project-grid :global(.project-card) { border-right: 0; }
+ .project-grid :global(.project-card:last-child) { border-right: 1px solid var(--line); }
+ @media(max-width:750px) { .project-grid { grid-template-columns: 1fr; } .project-grid :global(.project-card), .project-grid :global(.project-card:last-child) { border-right: 1px solid var(--line); border-bottom: 0; } .project-grid :global(.project-card:last-child) { border-bottom: 1px solid var(--line); } }
+</style>

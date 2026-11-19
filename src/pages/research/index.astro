@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { projects, researchInterests } from '../../data/profile';
+---
+<BaseLayout title="Research" description="Research interests and selected work in computer vision, Bangla OCR, deep learning, and medical image analysis.">
+  <section class="page-intro container"><span class="eyebrow">Research profile</span><h1 class="serif">Research directions<br /><em>and selected work.</em></h1><p>My research interests focus on how deep learning can support visual recognition, spanning Bangla handwritten text and medical imagery.</p></section>
+  <section class="section"><div class="container"><SectionHeading eyebrow="Areas of interest" title="Questions I’m exploring" /><div class="interest-list">{researchInterests.map((item) => <article><span class="eyebrow">{item.number}</span><div><h2 class="serif">{item.title}</h2><p>{item.description}</p></div><div class="tags">{item.topics.map((topic) => <span class="tag">{topic}</span>)}</div></article>)}</div></div></section>
+  <section class="section"><div class="container"><SectionHeading eyebrow="Research work" title="Selected projects" text="Project summaries are kept to methods and datasets described in the source material. Outcome figures and publication status are not included unless independently verified." /><div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div></div></section>
+</BaseLayout>
+<style>
+ .page-intro { padding-block: 5.4rem 4.5rem; }
+ .page-intro h1 { margin: 1rem 0; font-size: clamp(3rem, 7vw, 5rem); line-height: 1.03; }
+ .page-intro h1 em { color: var(--accent); font-weight: 400; }
+ .page-intro > p { max-width: 690px; color: var(--muted); font-size: 1.1rem; }
+ .interest-list { border-top: 1px solid var(--line); }
+ .interest-list article { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 1rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+ .interest-list h2 { margin: 0; font-size: 1.55rem; }
+ .interest-list p { margin: .2rem 0 0; color: var(--muted); font-size: .9rem; }
+ .tags { display: flex; justify-content: end; flex-wrap: wrap; gap: .4rem; }
+ .project-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+ .project-grid :global(.project-card) { border-right: 0; }
+ .project-grid :global(.project-card:last-child) { border-right: 1px solid var(--line); }
+ @media(max-width:750px) { .interest-list article { grid-template-columns: 45px 1fr; } .tags { grid-column: 2; justify-content: start; } .project-grid { grid-template-columns: 1fr; } .project-grid :global(.project-card), .project-grid :global(.project-card:last-child) { border-right: 1px solid var(--line); border-bottom: 0; } .project-grid :global(.project-card:last-child) { border-bottom: 1px solid var(--line); } }
+</style>
