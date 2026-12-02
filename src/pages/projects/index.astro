@@ -5,7 +5,7 @@ import { projects } from '../../data/profile';
 ---
 <BaseLayout title="Research projects" description="Selected research projects in Bangla handwritten character recognition and medical image analysis.">
   <section class="page-intro container"><span class="eyebrow">Research archive</span><h1 class="serif">Selected research<br /><em>projects.</em></h1><p>Project summaries provide a concise view of the research questions, methods, and datasets currently described in my portfolio.</p></section>
-  <section class="section"><div class="container"><div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div></div></section>
+  <section class="section"><div class="container"><h2 class="sr-only">Research projects</h2><div class="project-grid">{projects.map((project) => <ProjectCard project={project} />)}</div></div></section>
 </BaseLayout>
 <style>
  .page-intro { padding-block: 5.4rem 4.5rem; }

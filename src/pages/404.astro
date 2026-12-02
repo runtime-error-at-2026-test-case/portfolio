@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sitePath } from '../utils/urls';
 ---
-<BaseLayout title="Page not found" description="The requested page could not be found.">
+<BaseLayout title="Page not found" description="The requested page could not be found." noindex>
   <section class="container not-found"><span class="eyebrow">404 / Not found</span><h1 class="serif">This page isn’t<br /><em>in the archive.</em></h1><a href={sitePath()} class="home-link">Return to home ↗</a></section>
 </BaseLayout>
 <style>

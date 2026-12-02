@@ -4,7 +4,7 @@ import { profile } from '../data/profile';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { sitePath } from '../utils/urls';
-const { title = profile.name, description = 'Academic and research portfolio of Mashiyat Zahir Sudha.' } = Astro.props;
+const { title = profile.name, description = 'Academic and research portfolio of Mashiyat Zahir Sudha.', noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const routePath = base && Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname;
 const canonical = new URL(sitePath(routePath), Astro.site ?? Astro.url);
@@ -18,10 +18,13 @@ const canonical = new URL(sitePath(routePath), Astro.site ?? Astro.url);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href={sitePath('favicon.svg')} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${profile.name} · Academic Portfolio`} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
     <title>{title} · Academic Portfolio</title>
     <script is:inline>
       try {
@@ -63,6 +66,17 @@ const canonical = new URL(sitePath(routePath), Astro.site ?? Astro.url);
         menuButton?.setAttribute('aria-expanded', 'false');
         menuButton?.setAttribute('aria-label', 'Open navigation');
       }));
+      // WCAG 2.2: the menu must be dismissible with Escape; return focus to its toggle.
+      const closeMenu = (returnFocus = false) => {
+        mobileMenu?.classList.remove('is-open');
+        menuButton?.setAttribute('aria-expanded', 'false');
+        menuButton?.setAttribute('aria-label', 'Open navigation');
+        if (returnFocus) menuButton?.focus();
+      };
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') closeMenu(true);
+      });
+      matchMedia('(min-width: 801px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
     </script>
   </body>
 </html>
