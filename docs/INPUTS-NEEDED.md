@@ -6,7 +6,7 @@ sections stay hidden or show a neutral state until each item arrives. Tell Claud
 ## Images (you upload)
 | # | What | Path | Spec |
 |---|------|------|------|
-| 1 | **Profile portrait** (hero, right column) | `public/images/portrait.jpg` | Square-ish or 4:5 portrait, ≥ 1200 px on the long side, JPG/WebP, plain/neutral background, formal attire. Owner-approved. |
+| 1 | ✅ **Profile portrait** received 3 Dec 2026 (hero, right column) — wired in Day 2 | `public/images/portrait.jpg` | Square-ish or 4:5 portrait, ≥ 1200 px on the long side, JPG/WebP, plain/neutral background, formal attire. Owner-approved. |
 | 2 | **Social/OG preview image** (optional) | `public/images/og.jpg` | 1200 × 630 px |
 | 3 | **Academic gallery** (seminars, conferences, presentations) | `public/images/gallery/01.jpg`, `02.jpg`, … | ≥ 1600 px wide, one caption each (send captions in chat) |
 | 4 | **Research figures** (architecture diagrams, result plots) | `public/images/research/<slug>/figure-01.png` … | Slugs: `bangla-handwritten-character-recognition`, `resse-unet`, `brain-tumor-analysis`. Send a caption + alt text for each. |
@@ -28,5 +28,6 @@ sections stay hidden or show a neutral state until each item arrives. Tell Claud
 ## Environment
 | # | What |
 |---|------|
-| 15 | **Upgrade Node.js to 24 LTS** (current 22.18.0 is below Astro 7's minimum 22.23.4). |
+| 15 | ~~Upgrade Node.js~~ — **Done** (24.22.3). Restart the Claude app once so scheduled runs pick up the new PATH. |
 | 16 | When ready to publish: create the GitHub repo, push, set Pages source to "GitHub Actions" (see README). |
+

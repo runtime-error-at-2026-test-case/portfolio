@@ -1,10 +1,13 @@
 ---
+import { profile } from '../data/profile';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
   { href: '/research/', label: 'Research' },
+  { href: '/publications/', label: 'Publications' },
   { href: '/experience/', label: 'Journey' },
   { href: '/projects/', label: 'Projects' },
+  ...(profile.cvPath ? [{ href: profile.cvPath, label: 'CV' }] : []),
   { href: '/contact/', label: 'Contact' },
 ];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

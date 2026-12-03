@@ -11,7 +11,7 @@ calculation for both palettes.
 
 | ID | Sev | Status | Finding |
 |----|-----|--------|---------|
-| B-01 | High (env) | **Open — owner action** | Local Node 22.18.0 < Astro 7's required `>=22.23.4`: `npm run build` aborts. CI uses Node 24 so deploys are unaffected. **Fix:** upgrade Node (24 LTS recommended, matches `.nvmrc`/README). Added `engines` + `.nvmrc`; interim local workaround `node scripts/astro-local.mjs build`. |
+| B-01 | High (env) | **Resolved 3 Dec 2026** — Node 24.22.3 installed via winget; `npm test` passes. `scripts/astro-local.mjs` kept only as a fallback if a stale shell still resolves the old Node. | Local Node 22.18.0 < Astro 7's required `>=22.23.4`: `npm run build` aborts. CI uses Node 24 so deploys are unaffected. **Fix:** upgrade Node (24 LTS recommended, matches `.nvmrc`/README). Added `engines` + `.nvmrc`; interim local workaround `node scripts/astro-local.mjs build`. |
 | B-02 | Medium | Fixed | Hamburger bars sat at the top of the 36 px button (flex column without centring). Added `align-items/justify-content: center`. Verified: bars centred. |
 | B-03 | Medium | Fixed | Mobile menu ignored **Esc** (WCAG 2.2 dismissibility) and stayed open when resizing to desktop. Added Esc handler returning focus to the toggle + media-query close. Verified in browser. |
 | B-04 | Low | Fixed | "Research" nav item not highlighted on `/research/<slug>/`. Header now uses section-aware `isActive`; exact page keeps `aria-current="page"`, sections get `aria-current="true"`. |
