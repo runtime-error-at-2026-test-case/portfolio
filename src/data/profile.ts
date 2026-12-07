@@ -9,7 +9,7 @@ export const profile = {
   github: '',
   linkedin: '',
   scholar: '',
-  cvPath: '',
+  cvPath: '/cv/mashiyat_zahir_sudha-resume.pdf',
 };
 
 export const researchInterests = [

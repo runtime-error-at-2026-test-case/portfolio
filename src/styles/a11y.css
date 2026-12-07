@@ -1,0 +1,22 @@
+/* Accessibility additions (Day 4 pass, 7 Dec 2026). Additive only — no existing values changed.
+   WCAG 2.2 SC 2.5.8 Target Size (Minimum): standalone text links get a >= 24 px tall hit area.
+   Links inside running text (p, li) are exempt and untouched. */
+.link-arrow,
+.read-link,
+.back,
+.home-link,
+.footer-links a,
+.hero-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+/* inline-flex trims the leading space of `.link-arrow::after { content: ' ↗' }`; restore it. */
+.link-arrow { gap: .25em; }
+/* Desktop header links measured 23 px tall at 1440 px; lift to 24 px (no visual change). */
+.desktop-nav .nav-link,
+.header-actions .cv-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}

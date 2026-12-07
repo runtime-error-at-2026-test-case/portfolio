@@ -86,6 +86,40 @@ for (const file of htmlFiles) {
       err(file, `external target=_blank without rel: ${m[0].slice(0, 90)}`);
     }
   }
+  // Accessibility (WCAG 2.2 AA static subset, added Day 4 pass on 7 Dec 2026)
+  const body = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
+  const textOf = (s) => s.replace(/<[^>]+>/g, '').replace(/&nbsp;|\s+/g, ' ').trim();
+  const mains = body.match(/<main[\s>]/g) || [];
+  if (mains.length !== 1) err(file, `a11y: expected 1 <main> landmark, found ${mains.length}`);
+  if (!/<header[\s>]/.test(body)) err(file, 'a11y: missing <header> landmark');
+  if (!/<footer[\s>]/.test(body)) err(file, 'a11y: missing <footer> landmark');
+  const navs = [...body.matchAll(/<nav\b[^>]*>/g)].map((m) => m[0]);
+  if (navs.length > 1) navs.forEach((n) => { if (!/aria-label(ledby)?="[^"]+"/.test(n)) err(file, `a11y: multiple <nav> without aria-label: ${n.slice(0, 60)}`); });
+  if (!/<a\b[^>]*href="#[^"]+"[^>]*>[^<]*skip/i.test(body)) warn(file, 'a11y: no skip link');
+  const ids = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const dupIds = [...new Set(ids.filter((v, i) => ids.indexOf(v) !== i))];
+  if (dupIds.length) err(file, `a11y: duplicate id(s): ${dupIds.join(', ')}`);
+  for (const m of body.matchAll(/\saria-(?:controls|labelledby|describedby)="([^"]+)"/g)) {
+    for (const ref of m[1].split(/\s+/)) if (!ids.includes(ref)) err(file, `a11y: aria reference to missing id "${ref}"`);
+  }
+  for (const m of body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+    const named = /aria-label="[^"]+"/.test(m[1]) || textOf(m[2]) || /<img\b[^>]*alt="[^"]+"/.test(m[2]);
+    if (!named) err(file, `a11y: link without accessible name: <a${m[1].slice(0, 60)}>`);
+    if (/^(click here|here|read more|more)$/i.test(textOf(m[2])) && !/aria-label=/.test(m[1])) warn(file, `a11y: vague link text "${textOf(m[2])}"`);
+  }
+  for (const m of body.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
+    if (!/aria-label(ledby)?="[^"]+"/.test(m[1]) && !textOf(m[2])) err(file, `a11y: button without accessible name: <button${m[1].slice(0, 60)}>`);
+  }
+  for (const m of body.matchAll(/<(input|select|textarea)\b([^>]*)>/g)) {
+    if (/type="hidden"/.test(m[2])) continue;
+    const id = (m[2].match(/\sid="([^"]+)"/) || [])[1];
+    const labelled = /aria-label(ledby)?="[^"]+"/.test(m[2]) || (id && new RegExp(`<label[^>]*for="${id}"`).test(body));
+    if (!labelled) err(file, `a11y: unlabelled form control <${m[1]}>`);
+  }
+  if (/tabindex="[1-9]/.test(body)) err(file, 'a11y: positive tabindex breaks focus order');
+  if (/<html[^>]*>/.test(html) && /user-scalable=no|maximum-scale=1(?:\.0)?\b/.test(html)) err(file, 'a11y: viewport blocks zoom');
+  if (/<(?:nav|header)[\s\S]*?<a\b/.test(body) && !/aria-current="(page|true)"/.test(body) && !is404) warn(file, 'a11y: no aria-current in navigation');
+
   if (/\bundefined\b|\[object Object\]|\bNaN\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) {
     err(file, 'contains "undefined"/"[object Object]"/"NaN" in rendered output');
   }

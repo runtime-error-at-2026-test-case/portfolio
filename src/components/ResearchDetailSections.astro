@@ -1,0 +1,61 @@
+---
+import type { ResearchDetail } from '../data/types';
+import { sitePath } from '../utils/urls';
+interface Props { detail?: ResearchDetail }
+const { detail } = Astro.props;
+const text: [keyof ResearchDetail, string][] = [
+  ['problem', 'Problem'], ['motivation', 'Motivation'], ['dataset', 'Dataset'],
+  ['preprocessing', 'Preprocessing'], ['method', 'Method'], ['setup', 'Experimental setup'],
+];
+const tail: [keyof ResearchDetail, string][] = [['limitations', 'Limitations'], ['futureWork', 'Future work']];
+const d = detail ?? {};
+const res = d.results && d.results.verified && d.results.items.length ? d.results : undefined;
+const link = (h: string) => (/^https?:\/\//.test(h) ? h : sitePath(h.replace(/^\//, '')));
+const any = Boolean(
+  text.some(([k]) => d[k]) || d.contributions?.length || d.metrics?.length || res ||
+  tail.some(([k]) => d[k]) || d.figures?.length || d.tables?.length || d.links?.length
+);
+---
+{any && (
+  <div class="rd">
+    {text.map(([k, label]) => d[k] && <section><h2 class="serif">{label}</h2><p>{d[k] as string}</p></section>)}
+    {d.contributions?.length ? <section><h2 class="serif">Contributions</h2><ul>{d.contributions.map((c) => <li>{c}</li>)}</ul></section> : null}
+    {d.metrics?.length ? <section><h2 class="serif">Evaluation metrics</h2><div class="tags">{d.metrics.map((m) => <span class="tag">{m}</span>)}</div></section> : null}
+    {d.figures?.map((f) => (
+      <figure><img src={sitePath(f.src.replace(/^\//, ''))} alt={f.alt} loading="lazy" decoding="async" /><figcaption>{f.caption}</figcaption></figure>
+    ))}
+    {res && (
+      <section><h2 class="serif">Results</h2>
+        {res.summary && <p>{res.summary}</p>}
+        <dl class="results">{res.items.map((r) => <div><dt>{r.metric}</dt><dd>{r.value}{r.note && <small> · {r.note}</small>}</dd></div>)}</dl>
+      </section>
+    )}
+    {d.tables?.map((t) => (
+      <div class="table-wrap" role="region" aria-label={t.caption} tabindex="0">
+        <table><caption>{t.caption}</caption>
+          <thead><tr>{t.headers.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{t.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    ))}
+    {tail.map(([k, label]) => d[k] && <section><h2 class="serif">{label}</h2><p>{d[k] as string}</p></section>)}
+    {d.links?.length ? <section><h2 class="serif">Links</h2><ul>{d.links.map((l) => <li><a href={link(l.href)}>{l.label}</a></li>)}</ul></section> : null}
+  </div>
+)}
+<style>
+ .rd { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); max-width: 780px; display: grid; gap: 2rem; }
+ .rd h2 { margin: 0 0 .5rem; font-size: 1.6rem; }
+ .rd p, .rd li { color: var(--muted); }
+ .rd ul { padding-left: 1.2rem; margin: 0; }
+ .tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+ figure { margin: 0; }
+ figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+ figcaption { margin-top: .5rem; color: var(--muted); font-size: .88rem; }
+ .results { display: grid; gap: .6rem; margin: 0; }
+ .results div { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+ .results dt { font-weight: 600; } .results dd { margin: 0; }
+ .table-wrap { overflow-x: auto; }
+ table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+ caption { text-align: left; color: var(--muted); font-size: .88rem; padding-bottom: .5rem; }
+ th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+</style>

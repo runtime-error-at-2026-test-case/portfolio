@@ -32,3 +32,13 @@ calculation for both palettes.
 
 ## Decisions
 - Test tooling lives in `scripts/` (zero dependencies). `npm test` = build + checks.
+
+- **Day 2 decision (3 Dec 2026):** added runtime-free dependencies `@fontsource-variable/inter` and `@fontsource-variable/source-serif-4` (free, self-hosted woff2, no network at runtime) per ROADMAP Day 2 / UIUX typography. Loaded via new `src/styles/fonts.css`, which only overrides `--serif`/`--sans` after `global.css` (frozen file untouched).
+- **Day 2 note:** portrait is 766×743 px (spec asks ≥ 1200 px); fine at the displayed ≤ 300 px but a larger original would be sharper on high-DPI screens.
+
+## Day 4 a11y pass — 7 Dec 2026
+| ID | Sev | Status | Finding |
+|----|-----|--------|---------|
+| B-08 | Low (a11y) | Fixed | WCAG 2.2 SC 2.5.8: standalone text links were 16–23 px tall (footer links, `.link-arrow`, `.read-link`, research `.back`, 404 `.home-link`, hero Contact, desktop nav, header CV). **Cause:** inline text links with no minimum height. **Fix:** additive `src/styles/a11y.css` (`inline-flex; min-height: 24px`), imported from `fonts.css`. No existing rule or value changed. **Verified:** in-browser measurement at 360/1440 px found no standalone target under 24 px; build + checks pass at both bases; screenshot shows no visual change. |
+
+- **Day 4 decision:** a11y checks are a regex-based static subset (zero dependencies), not axe-core, so the zero-new-dependency rule holds. Contrast was already verified on Day 0 and the palette is unchanged.

@@ -1,0 +1,18 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { profile } from '../data/profile';
+import { sitePath } from '../utils/urls';
+// Renders only when the owner-supplied file exists (no invented imagery).
+const has = existsSync(join(process.cwd(), 'public', 'images', 'portrait.jpg'));
+---
+{has && (
+  <figure class="portrait">
+    <img src={sitePath('images/portrait.jpg')} alt={`Portrait of ${profile.name}`} width="766" height="743" decoding="async" fetchpriority="high" />
+  </figure>
+)}
+<style>
+  .portrait { width: min(100%, 300px); margin: 0 0 1.5rem; border: 1px solid var(--line); background: var(--surface); }
+  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
+  @media (max-width: 700px) { .portrait { width: 140px; margin-bottom: 1.1rem; } }
+</style>

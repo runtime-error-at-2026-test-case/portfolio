@@ -25,7 +25,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
       {links.map((link) => <a class:list={['nav-link', isActive(link.href) ? 'active' : '']} href={base + link.href} aria-current={current === link.href ? 'page' : isActive(link.href) ? 'true' : undefined}>{link.label}</a>)}
     </nav>
     <div class="header-actions">
-      <a class="cv-link" href={base + '/contact/'}>Get in touch <span aria-hidden="true">↗</span></a>
+      {profile.cvPath ? <a class="cv-link" href={base + profile.cvPath} download>Download CV <span aria-hidden="true">↓</span></a> : <a class="cv-link" href={base + '/contact/'}>Get in touch <span aria-hidden="true">↗</span></a>}
       <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="sun" aria-hidden="true">☼</span><span class="moon" aria-hidden="true">◐</span></button>
       <button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>

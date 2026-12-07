@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projects } from '../../data/profile';
 import { sitePath } from '../../utils/urls';
+import ResearchDetailSections from '../../components/ResearchDetailSections.astro';
+import { researchDetails } from '../../data/research-details';
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
@@ -14,6 +16,7 @@ const { project } = Astro.props;
     <h1 class="serif">{project.title}</h1>
     <p class="lead">{project.summary}</p>
     <div class="details-grid"><section><span class="eyebrow">Research focus</span><h2 class="serif">Overview</h2><p>{project.summary}</p><p>This project summary reflects the currently available design material. Detailed experimental results, publication status, and supporting resources will be added when verified.</p></section><aside><div class="detail-row"><span class="eyebrow">Methods</span><div class="tags">{project.methods.map((method) => <span class="tag">{method}</span>)}</div></div>{project.dataset && <div class="detail-row"><span class="eyebrow">Dataset noted</span><p>{project.dataset}</p></div>}</aside></div>
+    <ResearchDetailSections detail={researchDetails[project.slug]} />
   </article>
 </BaseLayout>
 <style>

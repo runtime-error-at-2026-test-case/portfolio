@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { awards } from '../data/awards';
+import HeroPortrait from '../components/HeroPortrait.astro';
 import { profile, researchInterests, projects, experience, education, skills } from '../data/profile';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const year = new Date().getFullYear();
@@ -16,10 +18,12 @@ const year = new Date().getFullYear();
       <div class="hero-actions">
         <a class="button-primary" href={base + '/research/'}>Explore research <span aria-hidden="true">↗</span></a>
         <a class="button-secondary" href={base + '/about/'}>About me</a>
+        {profile.cvPath && <a class="button-secondary" href={base + profile.cvPath} download>Download CV <span aria-hidden="true">↓</span></a>}
       </div>
       <div class="hero-meta"><span>{profile.affiliation}</span><span class="meta-divider"></span><a href={base + '/contact/'}>Contact</a></div>
     </div>
     <aside class="hero-aside" aria-label="Research profile summary">
+      <HeroPortrait />
       <div class="aside-rule"></div>
       <span class="eyebrow">Research profile</span>
       <p class="aside-focus serif">Learning from images.<br /><em>Building for understanding.</em></p>
@@ -58,6 +62,14 @@ const year = new Date().getFullYear();
       <a class="link-arrow section-link" href={base + '/projects/'}>All research projects</a>
     </div>
   </section>
+
+  {awards.length > 0 && (
+  <section class="section" id="awards">
+    <div class="container"><SectionHeading eyebrow="Recognition" title="Awards" />
+      <ul class="award-list">{awards.map((a) => <li class="award"><div class="award-date">{a.date}</div><div><h3>{a.title}</h3><p>{a.organizer}{a.location ? ' · ' + a.location : ''}</p><p class="award-desc">{a.description}</p><a class="link-arrow" href={a.url} rel="noopener">Source: RUET CSE news</a></div></li>)}</ul>
+    </div>
+  </section>
+  )}
 
   <section class="section" id="approach">
     <div class="container skills-grid"><div><span class="eyebrow">05 / Research toolkit</span><h2 class="serif">Methods &amp; areas</h2><p>Technical foundations I draw on to investigate visual recognition problems.</p></div>
@@ -130,4 +142,11 @@ const year = new Date().getFullYear();
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr .8fr; gap: 2rem; } .interest-grid { grid-template-columns: repeat(2,1fr); } .interest:nth-child(2) { border-right: 0; } .interest:nth-child(-n+2) { border-bottom: 1px solid var(--line); } .journey-grid, .skills-grid { gap: 2.5rem; } }
   @media (max-width: 700px) { .hero { min-height: auto; grid-template-columns: 1fr; gap: 2.5rem; padding-block: 4.2rem 4rem; } h1 { font-size: clamp(3.15rem, 13vw, 4.8rem); } .hero-aside { max-width: 480px; } .hero-index { bottom: .8rem; } .about-grid, .journey-grid, .skills-grid { grid-template-columns: 1fr; gap: 1.7rem; } .interest { min-height: 225px; } .project-grid { grid-template-columns: 1fr; } .project-grid :global(.project-card), .project-grid :global(.project-card:last-child) { border-right: 1px solid var(--line); border-bottom: 0; } .project-grid :global(.project-card:last-child) { border-bottom: 1px solid var(--line); } .contact-inner { align-items: start; flex-direction: column; } }
   @media (max-width: 440px) { .interest-grid { grid-template-columns: 1fr; } .interest, .interest:nth-child(2) { min-height: auto; padding: 1.2rem; border-right: 0; border-bottom: 1px solid var(--line); } .interest:last-child { border-bottom: 0; } .interest p { min-height: auto; margin-bottom: 1rem; } .timeline-item { grid-template-columns: 1fr; gap: .15rem; } }
+  .award-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .award { display: grid; grid-template-columns: 125px 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+  .award-date { color: var(--accent); font-size: .78rem; }
+  .award h3 { margin: 0; font-size: 1.05rem; font-weight: 650; line-height: 1.5; }
+  .award p { margin: .15rem 0; color: var(--muted); font-size: .85rem; }
+  .award .award-desc { margin-bottom: .6rem; }
+  @media (max-width: 440px) { .award { grid-template-columns: 1fr; gap: .15rem; } }
 </style>
