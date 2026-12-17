@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { awards } from '../data/awards';
+import { certifications } from '../data/certifications';
 import HeroPortrait from '../components/HeroPortrait.astro';
 import { profile, researchInterests, projects, experience, education, skills } from '../data/profile';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -66,7 +67,15 @@ const year = new Date().getFullYear();
   {awards.length > 0 && (
   <section class="section" id="awards">
     <div class="container"><SectionHeading eyebrow="Recognition" title="Awards" />
-      <ul class="award-list">{awards.map((a) => <li class="award"><div class="award-date">{a.date}</div><div><h3>{a.title}</h3><p>{a.organizer}{a.location ? ' · ' + a.location : ''}</p><p class="award-desc">{a.description}</p><a class="link-arrow" href={a.url} rel="noopener">Source: RUET CSE news</a></div></li>)}</ul>
+      <ul class="award-list">{awards.map((a) => <li class="award"><div class="award-date">{a.date}</div><div><h3>{a.title}</h3><p>{a.organizer}{a.location ? ' · ' + a.location : ''}</p><p class="award-desc">{a.description}</p>{a.url ? <a class="link-arrow" href={a.url} rel="noopener">{a.sourceLabel ?? 'Source: RUET CSE news'}</a> : a.evidence && <span class="award-evidence">Verified: {a.evidence}</span>}</div></li>)}</ul>
+    </div>
+  </section>
+  )}
+
+  {certifications.length > 0 && (
+  <section class="section" id="certifications">
+    <div class="container"><SectionHeading eyebrow="Training" title="Certifications" />
+      <ul class="award-list">{certifications.map((c) => <li class="award"><div class="award-date">{c.date}</div><div><h3>{c.title}</h3><p>{c.issuer}</p>{c.detail && <p class="award-desc">{c.detail}</p>}</div></li>)}</ul>
     </div>
   </section>
   )}
@@ -149,4 +158,5 @@ const year = new Date().getFullYear();
   .award p { margin: .15rem 0; color: var(--muted); font-size: .85rem; }
   .award .award-desc { margin-bottom: .6rem; }
   @media (max-width: 440px) { .award { grid-template-columns: 1fr; gap: .15rem; } }
+  .award-evidence { color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
 </style>

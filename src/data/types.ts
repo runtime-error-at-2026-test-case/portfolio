@@ -29,8 +29,28 @@ export interface Award {
   date: string; // display string, e.g. "16–17 Apr 2025"
   location?: string;
   description: string;
-  /** Verified source page. */
-  url: string;
+  /** Verified public source page. Optional: some awards are verified from the owner's certificate only. */
+  url?: string;
+  /** Link text for `url`; defaults to "Source: RUET CSE news" (the original entry's label). */
+  sourceLabel?: string;
+  /** How the entry was verified, e.g. "Certificate". Shown when there is no public URL. */
+  evidence?: string;
+}
+
+/** Training and professional certificates (SRS FR-10). Verified from the owner's certificates. */
+export interface Certification {
+  title: string;
+  issuer: string;
+  date: string; // display string
+  detail?: string;
+}
+
+/** Leadership, service and extracurricular roles (Journey page). */
+export interface Activity {
+  period: string;
+  role: string;
+  organization: string;
+  description?: string;
 }
 
 export interface NewsItem {

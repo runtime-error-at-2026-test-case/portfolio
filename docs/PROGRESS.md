@@ -97,3 +97,10 @@
 | 18 | Owner reviews and approves | Pending | Owner sign-off. |
 
 **Hand-off summary:** the code side of the 7-day plan is complete. What remains is owner input (email, profile links, software project details, research facts/metrics, skills grouping) and re-publishing the site.
+
+## Owner certificates — 18 Dec 2026
+- **Source:** 8 certificate photos the owner shared via Google Drive; facts read from the certificates, ticked boxes confirmed by the owner in chat.
+- **Done:** `awards.ts` +4 entries (RUET CSE Certificate of Excellence 24 Jun 2025; Regional Mathematical Olympiad 2019 — Second Runner-up, Higher Secondary; Creative Talent Hunt 2018 — First Place in Science, Higher Secondary; Bishwo Shahitto Kendro reading programme 2017). Existing AI-Art-A-Thon entry unchanged. New `certifications.ts` (EDGE Python/Django 80 h) rendered as a home "Certifications" section; new `activities.ts` (TIB × RUETdc debate organizer 2022) rendered as "Leadership & activities" on Journey. Types: `Award.url` now optional + `sourceLabel`/`evidence`; new `Certification`, `Activity`.
+- **Privacy:** certificate scans are not published; no roll, registration or serial numbers, and no parents' names.
+- **Verified:** `npm test` and `--base=/portfolio` checks pass; `tsc --noEmit` clean; browser at 360/768/1440 px: no overflow on home or Journey; visual check of Awards and Leadership sections.
+- **SRS §9 update:** #8 (skills and achievements) — achievements now complete from owner sources; skills grouping still pending.

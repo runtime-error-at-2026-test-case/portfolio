@@ -53,3 +53,8 @@ calculation for both palettes.
 - **Day 6 decision:** no new dependencies. OG derivative uses `sharp` (already installed with Astro) via `scripts/make-og.mjs`; JSON-LD and preload are plain Astro.
 - **Day 6 decision:** JSON-LD only on the home page (Person + WebSite); other pages are not people/organisations. Fields come only from verified data files.
 - **Open for owner approval:** `twitter:card` → `summary_large_image` (one value in frozen `BaseLayout`) so X/Twitter shows the 1200×630 image large rather than as a small square.
+
+## Owner certificates — 18 Dec 2026
+| ID | Sev | Status | Finding |
+|----|-----|--------|---------|
+| B-12 | Low | Fixed 18 Dec 2026 | Home Awards always rendered a link with fixed text "Source: RUET CSE news", so any award without a public web source would get an empty/wrong link. **Fix:** link shown only when `url` is set, label from `sourceLabel` (defaults to the old text, so the existing entry renders identically); otherwise "Verified: Certificate". **Verified:** build + checks, visual check. |
