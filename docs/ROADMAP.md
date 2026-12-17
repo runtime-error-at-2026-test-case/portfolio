@@ -41,3 +41,54 @@ Extracted text may be re-created with: `pdftotext -layout "<pdf>" "<out.txt>"`.
 
 If a day's work finishes early, pull the next day's items forward; if blocked on owner input, build the
 slot and move on.
+
+---
+
+# Phase 2 — daily sessions (from 19 Dec 2026)
+
+Agreed with the owner on 18 Dec 2026: one session **every day at 05:00** on this PC
+(`E:\Educational portfolio\portfolio`). Rules 1–5, 7 and 8 above still apply. **Rule 6 is replaced by:**
+
+> **6b. Commit, never push.** At the end of a session whose build + checks pass, commit that day's work locally with a
+> clear message (`Day N (phase 2): …`). Never `git push`, never force anything, never change git config. The owner
+> reviews and pushes. If checks fail, do not commit — leave the work uncommitted and log why.
+
+## Session routine (≈30 min hard limit — finish fewer items rather than leave any half-done)
+1. `git status` must be clean (if not: the owner has uncommitted work → do **not** touch it; log and stop).
+   `git pull --ff-only origin main`. If that fails, log and stop.
+2. Read this file, `docs/APPROVED.md`, `docs/BUGS.md`, `docs/INPUTS-NEEDED.md`, the last entries of `docs/PROGRESS.md`.
+3. Check the owner's Drive drop folder (`1BKhOrlmkCv4xASMnLTr_GEJSen0NdaSy`) for files newer than the last session.
+   Read them; record what is new in PROGRESS. Never publish a scan/photo of a certificate or anything with personal
+   numbers, parents' names, phone or address.
+4. Check the live site (`https://runtime-error-at-2026-test-case.github.io/portfolio/`): status of `/` and the CV link.
+5. Do the **first unfinished backlog item** below (or the next one if it is blocked). Mark it done here.
+6. Test (rule 7), log (rule 8), commit (rule 6b).
+
+## Sources a session may use without asking
+- The design PDFs in `E:\Educational portfolio\documents\`.
+- The owner's CV `public/cv/mashiyat_zahir_sudha-resume.pdf` (owner-approved) **for**: skills, job responsibilities and
+  dates, graduation year, software-project descriptions and stacks, competitive-programming participation and handles,
+  research *methods, datasets and preprocessing*.
+- Owner certificates and facts the owner confirmed in chat (recorded in PROGRESS/INPUTS).
+
+## Needs the owner first (never publish unasked — list in INPUTS-NEEDED and move on)
+- Research **metrics** (95.49 % test, ~92 % validation) — rule 2 still holds even though the CV states them.
+- Publishing an **email address**, phone, or any profile/repository URL not yet confirmed.
+- Anything in the "Needs the owner's approval" list of `docs/APPROVED.md` (copy, palette, routes, nav, new runtime deps).
+
+## Backlog (in order)
+| # | Item | Source | Status |
+|---|------|--------|--------|
+| P1 | **Skills regroup (FR-08):** categories Languages, Web & frameworks, Databases, Machine learning, Testing & QA, Tools. Additive: new data file + render; keep existing research skill tags. | CV | todo |
+| P2 | **Journey detail (FR-07, FR-02):** Dream71 + CoderPals responsibility bullets and exact dates; graduation year 2025 on Journey/About. | CV | todo |
+| P3 | **Software projects (FR-06, SRS §9 #6):** Full-stack social media app (Tidal), Food Waste Management, RUET Medical Center Portal, Real-Time Sign Language Detection — description + stack; visually distinct from Research; no repo links until owner gives URLs. | CV | todo |
+| P4 | **Competitive programming (FR-09):** ICPC 2020–2023, NCPC 2021/2023, girls' contests; platform + handle list. Profile links only after the owner confirms them (INPUTS #8). Bootcamp certificate (BongoDev) → Certifications. Add "Mymensingh Regional" to the Math Olympiad award. | CV | todo |
+| P5 | **Research detail pages (FR-04):** fill `research-details.ts` for the thesis and ResSE-U-Net from the CV (problem, method, dataset size/classes, preprocessing, setup, evaluation). Results stay `verified: false` until the owner confirms. | CV | todo |
+| P6 | **Site search ("Search Part"):** write `docs/SEARCH-PROPOSAL.md` (zero-dependency client-side search over a build-time JSON index; UI placement; size budget). Implement only after the owner approves it. | design docs | todo |
+| P7 | **Quality pass:** Lighthouse (or equivalent) audit of home + one research page, fix what is cheap and additive; NVDA/keyboard spot-check notes. | — | todo |
+| P8 | When the backlog is empty: one regression sweep per day + process any new owner inputs. | — | ongoing |
+
+## Open owner questions (carry forward until answered)
+- The public CV PDF shows phone number and home area (SRS §2.6 says no residential address) — replace it?
+- Which email address to publish; confirm GitHub/LinkedIn/CP profile URLs; confirm research metrics.
+- Repo is private → GitHub Pages is off (BUGS B-11).
