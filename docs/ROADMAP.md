@@ -4,7 +4,7 @@ Daily routine: **05:00–05:20 (20-minute hard limit — finish and verify fewer
 Each session reads this file, `docs/APPROVED.md`, `docs/BUGS.md` and `docs/INPUTS-NEEDED.md` first.
 
 ## Source of truth (read-only, never contradict)
-`F:\Educational portfolio\documents\` — SRS v1.1, UIUX v1.0 (approved), DSHW-001, HFDS-001 (finalized),
+`E:\Educational portfolio\documents\` (was `F:\` on the first machine) — SRS v1.1, UIUX v1.0 (approved), DSHW-001, HFDS-001 (finalized),
 SAD v1.1 (approved), CLD v1.0 (approved), BDD v1.1.
 Extracted text may be re-created with: `pdftotext -layout "<pdf>" "<out.txt>"`.
 

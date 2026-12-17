@@ -5,6 +5,7 @@ import { profile } from '../data/profile';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { sitePath } from '../utils/urls';
+import HeadExtras from '../components/HeadExtras.astro'; // Day 6: OG image, JSON-LD, font preload (additive)
 const { title = profile.name, description = 'Academic and research portfolio of Mashiyat Zahir Sudha.', noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const routePath = base && Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname;
@@ -26,6 +27,7 @@ const canonical = new URL(sitePath(routePath), Astro.site ?? Astro.url);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
+    <HeadExtras isHome={routePath === '/'} />
     <title>{title} · Academic Portfolio</title>
     <script is:inline>
       try {

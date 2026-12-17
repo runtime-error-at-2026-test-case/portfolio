@@ -42,3 +42,14 @@ calculation for both palettes.
 | B-08 | Low (a11y) | Fixed | WCAG 2.2 SC 2.5.8: standalone text links were 16–23 px tall (footer links, `.link-arrow`, `.read-link`, research `.back`, 404 `.home-link`, hero Contact, desktop nav, header CV). **Cause:** inline text links with no minimum height. **Fix:** additive `src/styles/a11y.css` (`inline-flex; min-height: 24px`), imported from `fonts.css`. No existing rule or value changed. **Verified:** in-browser measurement at 360/1440 px found no standalone target under 24 px; build + checks pass at both bases; screenshot shows no visual change. |
 
 - **Day 4 decision:** a11y checks are a regex-based static subset (zero dependencies), not axe-core, so the zero-new-dependency rule holds. Contrast was already verified on Day 0 and the palette is unchanged.
+
+## Day 6–7 — 18 Dec 2026
+| ID | Sev | Status | Finding |
+|----|-----|--------|---------|
+| B-09 | Low (print) | Fixed (own Day 6 code) | Printed external-link URL sat beside the link and ran past the page edge. **Cause:** `a11y.css` makes some links `inline-flex`, so `::after` became a flex item. **Fix:** in `print.css` only, `main a[href^="http"] { display: inline }`. **Verified:** print rules simulated at A4 width: URL wraps under the link, 0 overflow. |
+| B-10 | High (env) | Resolved 18 Dec 2026 | New Windows PC: no Node.js, and the build failed with `Cannot find native binding … satteri` because `vcruntime140.dll` was missing. **Fix:** `winget install OpenJS.NodeJS.LTS` (26.x) and `winget install Microsoft.VCRedist.2015+.x64`. Documented in README. |
+| B-11 | High (deploy) | **Open — owner action** | Live URL returns "There isn't a GitHub Pages site here" for every path (incl. CV). The single workflow run (7 Dec) succeeded, so Pages has since been disabled or unpublished. **Fix:** Settings → Pages → Source: GitHub Actions, then re-run "Deploy to GitHub Pages". |
+
+- **Day 6 decision:** no new dependencies. OG derivative uses `sharp` (already installed with Astro) via `scripts/make-og.mjs`; JSON-LD and preload are plain Astro.
+- **Day 6 decision:** JSON-LD only on the home page (Person + WebSite); other pages are not people/organisations. Fields come only from verified data files.
+- **Open for owner approval:** `twitter:card` → `summary_large_image` (one value in frozen `BaseLayout`) so X/Twitter shows the 1200×630 image large rather than as a small square.

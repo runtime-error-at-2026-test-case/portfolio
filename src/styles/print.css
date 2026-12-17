@@ -1,0 +1,58 @@
+/* Print stylesheet (Day 6). Additive only; nothing here applies on screen.
+   Goal: a clean, paper-friendly copy of any page (e.g. a reviewer printing the research or journey page).
+   Always prints in the approved LIGHT palette, hides interactive chrome, shows external link targets.
+   !important is used because component styles are scoped (higher specificity) and print must win. */
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --page: #ffffff;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --text: #182536;
+    --muted: #586879;
+    --accent: #315d85;
+    --accent-soft: #e9f0f6;
+    --line: #dce3e9;
+    --nav: #ffffff;
+  }
+
+  @page { margin: 16mm 14mm; }
+
+  body { font-size: 10.5pt; line-height: 1.5; background: #fff !important; }
+
+  /* Interactive chrome has no meaning on paper. */
+  .skip-link,
+  .theme-toggle,
+  .menu-toggle,
+  .mobile-nav,
+  .desktop-nav,
+  .header-actions,
+  .hero-actions,
+  .hero-index,
+  .footer-links,
+  .contact-band .button-primary,
+  .section-link { display: none !important; }
+
+  .site-header { position: static !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .container, .narrow { width: 100% !important; }
+  .hero { min-height: 0 !important; padding-block: 1rem 1.5rem !important; }
+  .section { padding-block: 1.5rem !important; }
+  .contact-band { padding-block: 1.5rem !important; background: none !important; border-top: 1px solid var(--line); }
+
+  /* Keep headings with their content, and cards/entries whole. */
+  h1, h2, h3, .eyebrow { break-after: avoid; page-break-after: avoid; }
+  article, figure, li, .timeline-item, .award, .interest, .project-card, .skill-group { break-inside: avoid; page-break-inside: avoid; }
+  img { max-width: 100% !important; }
+
+  /* Paper has no hover: print where external links go. Links return to inline flow (a11y.css makes
+     some inline-flex for screen tap targets), so the printed URL wraps under the text, not beside it. */
+  main a[href^="http"] { display: inline !important; }
+  main a[href^="http"]::after {
+    content: ' (' attr(href) ')';
+    color: var(--muted);
+    font-size: .8em;
+    font-weight: 400;
+    word-break: break-all;
+  }
+}

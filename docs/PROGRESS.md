@@ -54,3 +54,46 @@
 - **Deferred:** Day 3 leftovers (Gallery, News, Software projects, Skills regroup, CP links) still wait on owner data.
 - **Blocked on owner:** INPUTS #2 (OG image 1200×630), #3, #4, #6–#14.
 - **Next:** Day 6 (8 Dec) — SEO + performance: Person JSON-LD, OG 1200×630 derivative (sharp, already bundled), font preload, print stylesheet, 404 polish.
+
+## Day 6 — 18 Dec 2026 (SEO + performance) — run on a new machine, at the owner's request
+- **Environment:** this PC had no Node.js and no Visual C++ runtime. Installed Node 26 LTS and `Microsoft.VCRedist.2015+.x64` via winget (see B-10). Working copy is `E:\Educational portfolio\portfolio` (fresh clone of `main` @ `f560ff3`).
+- **Done (all additive):**
+  - `src/components/HeadExtras.astro`, rendered from `BaseLayout` (one import + one line): `og:image` (+ type, 1200×630, alt) and `twitter:image`; **Person + WebSite JSON-LD on the home page only**, built from `profile.ts`, `awards.ts`, `social.ts` (blank profiles are dropped, nothing invented); `<link rel="preload">` for the Latin Inter and Source Serif 4 files. Verified the preload URLs are the *same hashed files* the CSS loads, so no double download.
+  - `scripts/make-og.mjs` (uses `sharp`, already bundled with Astro → no new dependency): crops the owner's `og.jpg` to a full-width 1200:630 band at head-and-shoulders and writes `public/images/og-1200x630.jpg` (112 KB, EXIF/GPS stripped).
+  - `src/styles/print.css` (print media only): light palette even when the reader uses dark mode, hides nav/toggles/buttons, static header, keeps headings with content, prints external link URLs.
+  - `src/styles/compat.css`: `-webkit-backdrop-filter` for the sticky header (Safari < 18); review notes on `color-mix`, `aspect-ratio`, `inset` (all degrade safely).
+  - 404 polish: "Or try one of these pages" (Research, Publications, Projects, CV, Contact) under the existing copy; existing markup untouched.
+  - `check-site.mjs`: new rules — `og:image` absolute + resolves + 1200×630 + alt; JSON-LD parses, has schema.org context and `@type`, Person has name + absolute url; home page must have JSON-LD.
+- **Verified:** `npm run build` + `check-site.mjs` pass at `/` and `BASE_PATH=/Portfolio` (11 pages each). Inspected built `<head>` and JSON-LD.
+- **Bug found+fixed (own code):** B-09 print URL overflow, see BUGS.md.
+- **Not done:** `twitter:card` stays `summary` (a value in the frozen head — switching to `summary_large_image` needs owner approval); portrait not re-encoded (138 KB at 300 px display is acceptable); Lighthouse audit (NFR-05) not run.
+
+## Day 7 — 18 Dec 2026 (final regression + hand-off)
+- **QA matrix (built site served by `scripts/serve-dist.mjs`):** 11 pages × 360/768/1440 px × light/dark = **66 combinations: 0 horizontal overflow, fonts loaded on every page, stored theme applied, no standalone target < 24 px.** 404 visually checked at 1440 and 375 px. Print rules simulated at A4 width with dark theme active: prints light, chrome hidden, no overflow after B-09 fix.
+- **Live site check:** `https://runtime-error-at-2026-test-case.github.io/portfolio/` (all paths, incl. CV) now returns GitHub's *"There isn't a GitHub Pages site here"* 404 → **B-11 (High, open, owner action).**
+- **Docs:** README rewritten for the current state (requirements incl. Windows runtime, test commands, content map, docs index); BUGS, INPUTS-NEEDED updated.
+- **Not tested here:** Firefox and Safari (only Chromium available in this environment); screen reader (NVDA); Lighthouse.
+
+### SRS §9 acceptance criteria — 18 Dec 2026
+| # | Criterion | Result | Evidence / what is missing |
+|---|-----------|--------|----------------------------|
+| 1 | Publicly accessible through production URL | **FAIL** | Pages site currently unpublished (B-11). Re-enable Pages + redeploy. |
+| 2 | Homepage presents owner as academic / researcher | Pass | Hero headline, research interests, selected research, CV CTA. |
+| 3 | Research has higher priority than software projects | Pass | Research leads home + nav; no software section yet. |
+| 4 | Research section has structured descriptions of approved projects | Partial | Three detail pages with FR-04 structure; per-project facts empty until owner supplies them (INPUTS #4, #9). |
+| 5 | Publications distinguish statuses accurately | Pass | All five FR-05 statuses supported; truthful empty state, nothing marked published. |
+| 6 | Software projects shown separately from research | **Blocked** | Needs owner descriptions (INPUTS #12). |
+| 7 | Academic background and experience accessible | Pass | About + Journey pages; graduation year/CGPA optional (INPUTS #14). |
+| 8 | Skills and achievements displayed accurately | Partial | Award verified against RUET source; skills not yet regrouped per FR-08 categories. |
+| 9 | CV opens / downloads | Pass (build) | Link resolves at both bases and PDF is in `dist/cv/`; re-check on the live URL once #1 is fixed. |
+| 10 | External profile links go to correct destinations | **Blocked** | No profile URLs supplied; nothing fake is shown (INPUTS #7, #8). RUET source link returns 200. |
+| 11 | Contact information available | **Blocked** | Contact page shows "will be added when confirmed" — needs email (INPUTS #6). |
+| 12 | All navigation links work | Pass | `check-site.mjs` link check, both bases. |
+| 13 | Responsive on desktop, tablet, mobile | Pass | 66-combination sweep above. |
+| 14 | No layout-breaking defects | Pass | Same sweep; B-01…B-09 closed. |
+| 15 | No broken internal / mandatory external links | Pass | Checker + external RUET link 200. |
+| 16 | Passes functional and compatibility tests | Partial | Chromium only; Firefox/Safari not run here. |
+| 17 | Production uses HTTPS | Pass (once live) | GitHub Pages serves `*.github.io` over HTTPS. |
+| 18 | Owner reviews and approves | Pending | Owner sign-off. |
+
+**Hand-off summary:** the code side of the 7-day plan is complete. What remains is owner input (email, profile links, software project details, research facts/metrics, skills grouping) and re-publishing the site.

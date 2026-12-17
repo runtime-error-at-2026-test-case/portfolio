@@ -120,6 +120,26 @@ for (const file of htmlFiles) {
   if (/<html[^>]*>/.test(html) && /user-scalable=no|maximum-scale=1(?:\.0)?\b/.test(html)) err(file, 'a11y: viewport blocks zoom');
   if (/<(?:nav|header)[\s\S]*?<a\b/.test(body) && !/aria-current="(page|true)"/.test(body) && !is404) warn(file, 'a11y: no aria-current in navigation');
 
+  // SEO additions (Day 6): social image + structured data
+  const ogImg = (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
+  if (ogImg !== undefined) {
+    if (!/^https?:\/\//.test(ogImg)) err(file, `og:image must be absolute: ${ogImg}`);
+    else if (!resolveInternal(new URL(ogImg).pathname, file)) err(file, `og:image does not resolve: ${ogImg}`);
+    if (!/og:image:width" content="1200"/.test(html) || !/og:image:height" content="630"/.test(html)) err(file, 'og:image should declare 1200×630');
+    if (!/og:image:alt" content="[^"]{5,}"/.test(html)) err(file, 'og:image without alt');
+  } else if (!is404) warn(file, 'no og:image');
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const data = JSON.parse(m[1]);
+      const nodes = data['@graph'] || [data];
+      if (data['@context'] !== 'https://schema.org') err(file, 'JSON-LD missing schema.org @context');
+      for (const n of nodes) if (!n['@type']) err(file, 'JSON-LD node without @type');
+      const person = nodes.find((n) => n['@type'] === 'Person');
+      if (person && (!person.name || !/^https?:\/\//.test(person.url || ''))) err(file, 'JSON-LD Person needs name + absolute url');
+    } catch (e) { err(file, `JSON-LD does not parse: ${e.message}`); }
+  }
+  if (path.relative(dist, file) === 'index.html' && !/application\/ld\+json/.test(html)) err(file, 'home page missing JSON-LD');
+
   if (/\bundefined\b|\[object Object\]|\bNaN\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) {
     err(file, 'contains "undefined"/"[object Object]"/"NaN" in rendered output');
   }

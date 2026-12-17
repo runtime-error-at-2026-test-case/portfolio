@@ -7,7 +7,7 @@ sections stay hidden or show a neutral state until each item arrives. Tell Claud
 | # | What | Path | Spec |
 |---|------|------|------|
 | 1 | ✅ **Profile portrait** received 3 Dec 2026 (hero, right column) — wired in Day 2 | `public/images/portrait.jpg` | Square-ish or 4:5 portrait, ≥ 1200 px on the long side, JPG/WebP, plain/neutral background, formal attire. Owner-approved. |
-| 2 | ⚠️ **Social/OG preview image** — `og.jpg` received but it is 3462×3674 px / 3.4 MB; needs 1200×630, under ~1 MB. Not wired yet (Day 6 will either crop a derivative or use a replacement) | `public/images/og.jpg` | 1200 × 630 px |
+| 2 | ✅ **Social/OG preview image** — done 18 Dec 2026: `og-1200x630.jpg` (112 KB) derived from your `og.jpg` by `scripts/make-og.mjs` and wired on every page. To change it, replace `og.jpg` and rerun the script. | `public/images/og.jpg` | 1200 × 630 px |
 | 3 | **Academic gallery** (seminars, conferences, presentations) | `public/images/gallery/01.jpg`, `02.jpg`, … | ≥ 1600 px wide, one caption each (send captions in chat) |
 | 4 | **Research figures** (architecture diagrams, result plots) | `public/images/research/<slug>/figure-01.png` … | Slugs: `bangla-handwritten-character-recognition`, `resse-unet`, `brain-tumor-analysis`. Send a caption + alt text for each. |
 
@@ -29,7 +29,8 @@ sections stay hidden or show a neutral state until each item arrives. Tell Claud
 | # | What |
 |---|------|
 | 15 | ~~Upgrade Node.js~~ — **Done** (24.22.3). Restart the Claude app once so scheduled runs pick up the new PATH. |
-| 16 | When ready to publish: create the GitHub repo, push, set Pages source to "GitHub Actions" (see README). |
+| 16 | ⚠️ **Re-publish the site (18 Dec 2026):** the repo exists, but the Pages site is currently down ("There isn't a GitHub Pages site here"). Settings → Pages → Source: **GitHub Actions**, then push or re-run the "Deploy to GitHub Pages" workflow. See BUGS B-11. |
+| 17 | Approve switching `twitter:card` to `summary_large_image` (bigger preview on X/Twitter). Optional. |
 
 
 ## Added 7 Dec 2026 — research detail pages

@@ -3,6 +3,8 @@
 @import '@fontsource-variable/source-serif-4/wght.css';
 @import '@fontsource-variable/source-serif-4/wght-italic.css';
 @import './a11y.css'; /* Day 4 a11y additions (target size) */
+@import './compat.css'; /* Day 6 cross-browser fallbacks */
+@import './print.css'; /* Day 6 print stylesheet (print media only) */
 
 :root {
   --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;

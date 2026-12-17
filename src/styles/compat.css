@@ -1,0 +1,8 @@
+/* Cross-browser fallbacks (Day 6 review). Additive only; no existing value changes.
+   Review notes:
+   - backdrop-filter: Safari < 18 only understands the -webkit- prefix -> added below for the sticky header.
+   - color-mix() (link underline colour, primary-button hover): Chrome 111+, Firefox 113+, Safari 16.2+.
+     Older engines drop the declaration and fall back to currentColor / the base button colour, which is
+     still readable, so no extra fallback is needed.
+   - aspect-ratio, inset, gap on flex, :focus-visible: supported by all current major browsers (SRS NFR-11). */
+.site-header { -webkit-backdrop-filter: blur(14px); }

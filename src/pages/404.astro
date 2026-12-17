@@ -1,13 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sitePath } from '../utils/urls';
+import { profile } from '../data/profile';
+// Day 6 polish (additive): suggested destinations below the existing copy.
+const suggestions = [
+  { href: sitePath('research/'), label: 'Research' },
+  { href: sitePath('publications/'), label: 'Publications' },
+  { href: sitePath('projects/'), label: 'Projects' },
+  ...(profile.cvPath ? [{ href: sitePath(profile.cvPath), label: 'CV (PDF)' }] : []),
+  { href: sitePath('contact/'), label: 'Contact' },
+];
 ---
 <BaseLayout title="Page not found" description="The requested page could not be found." noindex>
-  <section class="container not-found"><span class="eyebrow">404 / Not found</span><h1 class="serif">This page isn’t<br /><em>in the archive.</em></h1><a href={sitePath()} class="home-link">Return to home ↗</a></section>
+  <section class="container not-found"><span class="eyebrow">404 / Not found</span><h1 class="serif">This page isn’t<br /><em>in the archive.</em></h1><a href={sitePath()} class="home-link">Return to home ↗</a>
+    <nav class="suggest" aria-label="Suggested pages"><p>Or try one of these pages:</p><ul>{suggestions.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul></nav>
+  </section>
 </BaseLayout>
 <style>
  .not-found { min-height: 65vh; padding-block: 6rem; }
  h1 { margin: 1rem 0 2rem; font-size: clamp(3rem, 7vw, 5rem); line-height: 1.05; }
  h1 em { color: var(--accent); font-weight: 400; }
  .home-link { color: var(--accent); font-weight: 650; }
+ /* Day 6 additions */
+ .suggest { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 560px; }
+ .suggest p { margin: 0 0 .75rem; color: var(--muted); font-size: .9rem; }
+ .suggest ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+ .suggest a { display: inline-flex; align-items: center; min-height: 36px; padding: .3rem .85rem; border: 1px solid var(--line); border-radius: 99px; color: var(--text); font-size: .85rem; text-decoration: none; }
+ .suggest a:hover { border-color: var(--accent); color: var(--accent); }
 </style>
