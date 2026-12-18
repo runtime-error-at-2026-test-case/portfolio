@@ -115,3 +115,14 @@
 - **Bugs:** none found.
 - **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); new questions #18–19.
 - **Next:** P2 — Journey detail (Dream71 + CoderPals bullets and dates; graduation year 2025).
+
+## Day 2 (phase 2) — 18 Dec 2026 (scheduled task, started by hand at 10:48)
+- **Pre-checks:** working tree clean; `git pull --ff-only` → already up to date; lockfile unchanged, `node_modules` present → no `npm ci`.
+- **Drive drop folder:** no files created after the previous session. **Nothing new.**
+- **Live site:** `/` → **200**; CV `…/cv/mashiyat_zahir_sudha-resume.pdf` → **200**.
+- **Done — P2 Journey detail (FR-07, FR-02):** new `src/data/journey.ts` (`experienceDetails`, `educationDetails`, keyed by the `organization` string of the existing `profile.ts` entries, which are unchanged). New types `ExperienceDetail` and `EducationDetail` were appended to `types.ts`. On Journey, each professional entry now shows the exact dates (17 June 2026 – 17 October 2026; 1 May 2024 – 30 June 2025) and two responsibility bullets from the CV. The education entry shows "Bachelor of Science (B.Sc.) · Graduated 2025", and About shows the same line. Everything is inserted conditionally inside the existing entries: no existing markup, copy or CSS value was changed. New page-scoped CSS: `.entry-meta`, `.entry-points` (disc markers; the global reset removes list styles).
+- **Choices made unattended:** kept the "Jun – Oct 2026" / "Graduate" eyebrows (approved copy) and added the exact dates beneath them instead; bullets copied from the CV nearly verbatim. Asked in INPUTS #20–21.
+- **Verified:** `npm test` (build + checks, base `/`) passes, 11 pages. `SITE_URL=… BASE_PATH=/portfolio` build + `check-site.mjs --base=/portfolio` passes. `tsc --noEmit` is clean. On the built site (`serve-dist.mjs`), Journey and About at 360 / 768 / 1440 px × light / dark = 12 combinations: no horizontal overflow, no element past the viewport, theme applied, bullet markers shown. Screenshots: 360 px dark and 1440 px light.
+- **Bugs:** none in existing code. Own code: the first render had no bullet markers (global `list-style: none`). Fixed before commit with `list-style: disc` on the new rule.
+- **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); #18–21.
+- **Next:** P3 — Software projects (FR-06) from the CV, no repo links.

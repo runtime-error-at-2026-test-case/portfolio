@@ -109,3 +109,17 @@ export interface SkillGroup {
   group: string;
   items: string[];
 }
+
+/** FR-07 detail for a Journey experience entry (source: owner-approved CV). */
+export interface ExperienceDetail {
+  organization: string; // must equal the entry's `organization` in profile.ts
+  dates?: string; // exact dates, display string
+  responsibilities: string[];
+}
+
+/** FR-02/FR-07 detail for an education entry (source: owner-approved CV). */
+export interface EducationDetail {
+  organization: string; // must equal the entry's `organization` in profile.ts
+  qualification?: string;
+  graduationYear?: string;
+}

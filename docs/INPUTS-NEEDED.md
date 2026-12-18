@@ -41,3 +41,11 @@ Fill `src/data/research-details.ts` per slug (tell Claude): problem, motivation,
 |---|----------|-------|
 | 18 | Your CV lists **WordPress** under "Databases". The site copies that as written. Should it move to "Web & frameworks"? | One-line change in `src/data/skills.ts`. |
 | 19 | The CV's **Soft skills** line (critical thinking, problem solving, teamwork and decision making, creative and content writing) is **not** shown, because FR-08 / ROADMAP P1 lists only six technical categories. Want it added? | Optional. |
+
+## Added 18 Dec 2026 — phase 2, Day 2 (Journey detail)
+Items #13 (role responsibilities) and #14 (graduation year) are now **filled from your CV**: Dream71 and CoderPals bullets with exact dates on Journey; "Bachelor of Science (B.Sc.) · Graduated 2025" on Journey and About. Data lives in `src/data/journey.ts`. CGPA and thesis title are still not shown (not on the CV as a fact to publish).
+
+| # | Question | Notes |
+|---|----------|-------|
+| 20 | The Education entry's date label still reads **"Graduate"** (approved copy in `profile.ts`). Change it to **"2025"**? | One-value change; needs your OK because it alters approved copy. |
+| 21 | The CV bullets were copied nearly word for word (one serial comma dropped). Happy with that wording on the site, or want shorter versions? | Optional. |

@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile, education } from '../data/profile';
+import { educationDetailFor } from '../data/journey';
 ---
 <BaseLayout title="About" description="Academic background and research profile of Mashiyat Zahir Sudha.">
   <section class="page-intro container"><span class="eyebrow">Profile / About</span><h1 class="serif">A little about<br /><em>my academic path.</em></h1><p>{profile.intro}</p></section>
-  <section class="section"><div class="narrow prose"><h2 class="serif">Academic profile</h2><p>I am a Computer Science and Engineering graduate of {profile.affiliation}. My interests center on computer vision and deep learning, with a focus on visual recognition problems in Bangla handwriting and medical imaging.</p><p>I am interested in research that connects thoughtful model design with careful experimental evaluation. My work explores multi-stage feature learning, attention-related methods, image segmentation, and recognition.</p><h2 class="serif">Education</h2>{education.map((item) => <div class="edu"><span class="eyebrow">{item.period}</span><h3>{item.degree}</h3><p>{item.organization}</p></div>)}</div></section>
+  <section class="section"><div class="narrow prose"><h2 class="serif">Academic profile</h2><p>I am a Computer Science and Engineering graduate of {profile.affiliation}. My interests center on computer vision and deep learning, with a focus on visual recognition problems in Bangla handwriting and medical imaging.</p><p>I am interested in research that connects thoughtful model design with careful experimental evaluation. My work explores multi-stage feature learning, attention-related methods, image segmentation, and recognition.</p><h2 class="serif">Education</h2>{education.map((item) => <div class="edu"><span class="eyebrow">{item.period}</span><h3>{item.degree}</h3><p>{item.organization}</p>{(() => { const d = educationDetailFor(item.organization); return d && (d.qualification || d.graduationYear) && <p class="edu-meta">{[d.qualification, d.graduationYear && `Graduated ${d.graduationYear}`].filter(Boolean).join(' · ')}</p>; })()}</div>)}</div></section>
 </BaseLayout>
 <style>
  .page-intro { padding-block: 5.4rem 4.5rem; }
