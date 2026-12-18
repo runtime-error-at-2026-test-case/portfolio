@@ -79,7 +79,7 @@ Agreed with the owner on 18 Dec 2026: one session **every day at 05:00** on this
 ## Backlog (in order)
 | # | Item | Source | Status |
 |---|------|--------|--------|
-| P1 | **Skills regroup (FR-08):** categories Languages, Web & frameworks, Databases, Machine learning, Testing & QA, Tools. Additive: new data file + render; keep existing research skill tags. | CV | todo |
+| P1 | **Skills regroup (FR-08):** categories Languages, Web & frameworks, Databases, Machine learning, Testing & QA, Tools. Additive: new data file + render; keep existing research skill tags. | CV | **done 18 Dec 2026** (Day 1, phase 2) |
 | P2 | **Journey detail (FR-07, FR-02):** Dream71 + CoderPals responsibility bullets and exact dates; graduation year 2025 on Journey/About. | CV | todo |
 | P3 | **Software projects (FR-06, SRS §9 #6):** Full-stack social media app (Tidal), Food Waste Management, RUET Medical Center Portal, Real-Time Sign Language Detection — description + stack; visually distinct from Research; no repo links until owner gives URLs. | CV | todo |
 | P4 | **Competitive programming (FR-09):** ICPC 2020–2023, NCPC 2021/2023, girls' contests; platform + handle list. Profile links only after the owner confirms them (INPUTS #8). Bootcamp certificate (BongoDev) → Certifications. Add "Mymensingh Regional" to the Math Olympiad award. | CV | todo |

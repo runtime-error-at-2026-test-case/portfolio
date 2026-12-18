@@ -104,3 +104,14 @@
 - **Privacy:** certificate scans are not published; no roll, registration or serial numbers, and no parents' names.
 - **Verified:** `npm test` and `--base=/portfolio` checks pass; `tsc --noEmit` clean; browser at 360/768/1440 px: no overflow on home or Journey; visual check of Awards and Leadership sections.
 - **SRS §9 update:** #8 (skills and achievements) — achievements now complete from owner sources; skills grouping still pending.
+
+## Day 1 (phase 2) — 18 Dec 2026 (scheduled run, started 10:38)
+- **Pre-checks:** working tree clean; `git pull --ff-only` → already up to date; lockfile unchanged, so no `npm ci`.
+- **Drive drop folder:** 8 photos (`20261218_0021…0027.jpg`, uploaded 18 Dec 03:01 local). These are the 8 certificate photos already processed in "Owner certificates — 18 Dec 2026". **Nothing new.**
+- **Live site:** `https://runtime-error-at-2026-test-case.github.io/portfolio/` → **200**; CV `…/cv/mashiyat_zahir_sudha-resume.pdf` → **200**. Pages is back, so B-11 and INPUTS #16 are resolved. SRS §9 #1 now passes (re-run #9 "CV opens" on live: passes).
+- **Done — P1 Skills regroup (FR-08):** new `src/data/skills.ts` (`technicalSkills`: Languages, Web & frameworks, Databases, Machine learning, Testing & QA, Tools, copied from the CV "Skills" section as written) and a `SkillGroup` type in `types.ts`. A new home section "Technical skills" (`#technical-skills`, after "Methods & areas", hidden when the list is empty). It reuses the existing `.skill-group` / `.tag` styles, with a new two-column `.tech-skill-groups` grid that drops to one column at ≤ 700 px. The research tags in `profile.ts` (`skills`) and the existing "Methods & areas" section are unchanged.
+- **Choices made unattended:** Soft skills from the CV are not shown (P1 lists six categories only). WordPress stays under Databases as the CV has it. Both are asked in INPUTS #18–19.
+- **Verified:** `npm test` (build + checks, base `/`) passes, 11 pages. `SITE_URL=… BASE_PATH=/portfolio` build + `check-site.mjs --base=/portfolio` passes. `tsc --noEmit` is clean. In the browser on the built site at 360 / 768 / 1440 px, light and dark: no horizontal overflow, no tag past the container, 1 column at 360 px and 2 columns at 768 and 1440 px. Screenshots taken at 360 px (dark) and at 1024 and 1440 px.
+- **Bugs:** none found.
+- **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); new questions #18–19.
+- **Next:** P2 — Journey detail (Dream71 + CoderPals bullets and dates; graduation year 2025).

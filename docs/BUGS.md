@@ -48,7 +48,7 @@ calculation for both palettes.
 |----|-----|--------|---------|
 | B-09 | Low (print) | Fixed (own Day 6 code) | Printed external-link URL sat beside the link and ran past the page edge. **Cause:** `a11y.css` makes some links `inline-flex`, so `::after` became a flex item. **Fix:** in `print.css` only, `main a[href^="http"] { display: inline }`. **Verified:** print rules simulated at A4 width: URL wraps under the link, 0 overflow. |
 | B-10 | High (env) | Resolved 18 Dec 2026 | New Windows PC: no Node.js, and the build failed with `Cannot find native binding … satteri` because `vcruntime140.dll` was missing. **Fix:** `winget install OpenJS.NodeJS.LTS` (26.x) and `winget install Microsoft.VCRedist.2015+.x64`. Documented in README. |
-| B-11 | High (deploy) | **Open — owner action** | Live URL returns "There isn't a GitHub Pages site here" for every path (incl. CV). The single workflow run (7 Dec) succeeded, so Pages has since been disabled or unpublished. **Fix:** Settings → Pages → Source: GitHub Actions, then re-run "Deploy to GitHub Pages". |
+| B-11 | High (deploy) | **Resolved (observed 18 Dec 2026, phase-2 Day 1):** live `/` and CV link both return 200 | Live URL returns "There isn't a GitHub Pages site here" for every path (incl. CV). The single workflow run (7 Dec) succeeded, so Pages has since been disabled or unpublished. **Fix:** Settings → Pages → Source: GitHub Actions, then re-run "Deploy to GitHub Pages". |
 
 - **Day 6 decision:** no new dependencies. OG derivative uses `sharp` (already installed with Astro) via `scripts/make-og.mjs`; JSON-LD and preload are plain Astro.
 - **Day 6 decision:** JSON-LD only on the home page (Person + WebSite); other pages are not people/organisations. Fields come only from verified data files.

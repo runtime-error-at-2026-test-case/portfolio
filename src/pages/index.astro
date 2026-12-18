@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { awards } from '../data/awards';
 import { certifications } from '../data/certifications';
+import { technicalSkills } from '../data/skills';
 import HeroPortrait from '../components/HeroPortrait.astro';
 import { profile, researchInterests, projects, experience, education, skills } from '../data/profile';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -86,6 +87,14 @@ const year = new Date().getFullYear();
     </div>
   </section>
 
+  {technicalSkills.length > 0 && (
+  <section class="section" id="technical-skills">
+    <div class="container"><SectionHeading eyebrow="Toolkit" title="Technical skills" text="Languages, frameworks and tools from coursework, projects and industry work." />
+      <div class="tech-skill-groups">{technicalSkills.map((skill) => <div class="skill-group"><h3>{skill.group}</h3><div class="tag-row">{skill.items.map((item) => <span class="tag">{item}</span>)}</div></div>)}</div>
+    </div>
+  </section>
+  )}
+
   <section class="contact-band" id="contact"><div class="container contact-inner"><div><span class="eyebrow">06 / Contact</span><h2 class="serif">Open to thoughtful<br />research conversations.</h2></div><a class="button-primary" href={base + '/contact/'}>Get in touch <span aria-hidden="true">↗</span></a></div></section>
 </BaseLayout>
 <style>
@@ -159,4 +168,8 @@ const year = new Date().getFullYear();
   .award .award-desc { margin-bottom: .6rem; }
   @media (max-width: 440px) { .award { grid-template-columns: 1fr; gap: .15rem; } }
   .award-evidence { color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
+  /* Phase 2 P1: technical skills (additive) */
+  .tech-skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .tech-skill-groups .skill-group:nth-child(2) { border-top: 1px solid var(--line); }
+  @media (max-width: 700px) { .tech-skill-groups { grid-template-columns: 1fr; } .tech-skill-groups .skill-group:nth-child(2) { border-top: 0; } }
 </style>

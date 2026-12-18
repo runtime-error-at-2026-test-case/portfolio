@@ -103,3 +103,9 @@ export interface ResearchDetail {
   tables?: ResearchTable[];
   links?: ResearchLink[];
 }
+
+/** FR-08 technical skill category (source: owner-approved CV). */
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}

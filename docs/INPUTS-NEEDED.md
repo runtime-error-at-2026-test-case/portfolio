@@ -29,9 +29,15 @@ sections stay hidden or show a neutral state until each item arrives. Tell Claud
 | # | What |
 |---|------|
 | 15 | ~~Upgrade Node.js~~ — **Done** (24.22.3). Restart the Claude app once so scheduled runs pick up the new PATH. |
-| 16 | ⚠️ **Re-publish the site (18 Dec 2026):** the repo exists, but the Pages site is currently down ("There isn't a GitHub Pages site here"). Settings → Pages → Source: **GitHub Actions**, then push or re-run the "Deploy to GitHub Pages" workflow. See BUGS B-11. |
+| 16 | ✅ **Resolved — live site and CV return 200 (checked 18 Dec 2026, 10:40).** Was: **Re-publish the site (18 Dec 2026):** the repo exists, but the Pages site is currently down ("There isn't a GitHub Pages site here"). Settings → Pages → Source: **GitHub Actions**, then push or re-run the "Deploy to GitHub Pages" workflow. See BUGS B-11. |
 | 17 | Approve switching `twitter:card` to `summary_large_image` (bigger preview on X/Twitter). Optional. |
 
 
 ## Added 7 Dec 2026 — research detail pages
 Fill `src/data/research-details.ts` per slug (tell Claude): problem, motivation, contributions, preprocessing, method, experimental setup, metrics, limitations, future work, and any results **you confirm** (published only with `verified: true`). Figures: `public/images/research/<slug>/figure-01.png` plus caption + alt text.
+
+## Added 18 Dec 2026 — phase 2, Day 1 (skills regroup)
+| # | Question | Notes |
+|---|----------|-------|
+| 18 | Your CV lists **WordPress** under "Databases". The site copies that as written. Should it move to "Web & frameworks"? | One-line change in `src/data/skills.ts`. |
+| 19 | The CV's **Soft skills** line (critical thinking, problem solving, teamwork and decision making, creative and content writing) is **not** shown, because FR-08 / ROADMAP P1 lists only six technical categories. Want it added? | Optional. |
