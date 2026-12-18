@@ -5,6 +5,8 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { awards } from '../data/awards';
 import { certifications } from '../data/certifications';
 import { technicalSkills } from '../data/skills';
+import { softwareProjects } from '../data/software-projects';
+import SoftwareProjectList from '../components/SoftwareProjectList.astro';
 import HeroPortrait from '../components/HeroPortrait.astro';
 import { profile, researchInterests, projects, experience, education, skills } from '../data/profile';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -64,6 +66,14 @@ const year = new Date().getFullYear();
       <a class="link-arrow section-link" href={base + '/projects/'}>All research projects</a>
     </div>
   </section>
+
+  {softwareProjects.length > 0 && (
+  <section class="section software-band" id="software-projects">
+    <div class="container"><SectionHeading eyebrow="Engineering" title="Software projects" text="Full-stack and applied machine learning applications, separate from the research work above." />
+      <SoftwareProjectList projects={softwareProjects} />
+    </div>
+  </section>
+  )}
 
   {awards.length > 0 && (
   <section class="section" id="awards">
@@ -172,4 +182,6 @@ const year = new Date().getFullYear();
   .tech-skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
   .tech-skill-groups .skill-group:nth-child(2) { border-top: 1px solid var(--line); }
   @media (max-width: 700px) { .tech-skill-groups { grid-template-columns: 1fr; } .tech-skill-groups .skill-group:nth-child(2) { border-top: 0; } }
+  /* Phase 2 P3: software projects band (additive) */
+  .software-band { background: var(--surface); }
 </style>

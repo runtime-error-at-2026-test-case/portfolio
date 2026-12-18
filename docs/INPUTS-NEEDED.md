@@ -49,3 +49,12 @@ Items #13 (role responsibilities) and #14 (graduation year) are now **filled fro
 |---|----------|-------|
 | 20 | The Education entry's date label still reads **"Graduate"** (approved copy in `profile.ts`). Change it to **"2025"**? | One-value change; needs your OK because it alters approved copy. |
 | 21 | The CV bullets were copied nearly word for word (one serial comma dropped). Happy with that wording on the site, or want shorter versions? | Optional. |
+
+## Added 19 Dec 2026 — phase 2, Day 3 (software projects)
+Four software projects from your CV are now on the home page (section "Software projects", after the research projects). Data lives in `src/data/software-projects.ts`.
+
+| # | Question | Notes |
+|---|----------|-------|
+| 22 | **Repository / live URLs** for Tidal (backend + frontend), Food Waste Management, RUET Medical Center Portal, Sign Language Detection. The CV only shows "github-link" placeholders. | Links appear automatically once added (`repoUrl`, `liveUrl`). |
+| 23 | **Hall Dining Management System** and **Android bKash Clone** are listed in the SRS but not on your CV, so they are not shown. Send a 1–2 sentence description + stack if you want them added. | Optional. |
+| 24 | Want a nav entry or a separate page for software projects? Currently "Projects" in the nav goes to the research archive. | Changes nav/routes → needs your OK. |

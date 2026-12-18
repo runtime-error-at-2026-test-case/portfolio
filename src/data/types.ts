@@ -123,3 +123,16 @@ export interface EducationDetail {
   qualification?: string;
   graduationYear?: string;
 }
+
+/** FR-06 software (engineering) project, kept separate from research projects. */
+export interface SoftwareProject {
+  name: string;
+  /** What the project is, in one or two sentences. */
+  summary: string;
+  stack: string[];
+  features: string[];
+  /** Only set when the owner supplies a real repository URL. */
+  repoUrl?: string;
+  /** Only set when the owner supplies a real, live deployment URL. */
+  liveUrl?: string;
+}

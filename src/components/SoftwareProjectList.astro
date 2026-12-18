@@ -1,0 +1,37 @@
+---
+// FR-06: software projects, styled apart from the research ProjectCard (sans headings, list layout, stack tags).
+import type { SoftwareProject } from '../data/types';
+interface Props { projects: SoftwareProject[] }
+const { projects } = Astro.props;
+---
+<ul class="software-list">
+  {projects.map((p) => (
+    <li class="software-item">
+      <span class="software-kind">Software project</span>
+      <h3>{p.name}</h3>
+      <p class="software-summary">{p.summary}</p>
+      {p.features.length > 0 && <ul class="software-features">{p.features.map((f) => <li>{f}</li>)}</ul>}
+      <p class="sr-only">Technology stack:</p>
+      <div class="tag-row software-stack">{p.stack.map((s) => <span class="tag">{s}</span>)}</div>
+      {(p.repoUrl || p.liveUrl) && (
+        <p class="software-links">
+          {p.repoUrl && <a class="link-arrow" href={p.repoUrl} rel="noopener">Repository <span aria-hidden="true">↗</span></a>}
+          {p.liveUrl && <a class="link-arrow" href={p.liveUrl} rel="noopener">Live site <span aria-hidden="true">↗</span></a>}
+        </p>
+      )}
+    </li>
+  ))}
+</ul>
+<style>
+  .software-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; margin: 0; padding: 0; list-style: none; }
+  .software-item { padding: 1.4rem 0 1.5rem; border-top: 1px solid var(--line); }
+  .software-kind { color: var(--muted); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+  .software-item h3 { margin: .45rem 0 .5rem; font-family: var(--sans); font-size: 1.08rem; font-weight: 650; line-height: 1.4; }
+  .software-summary { margin: 0 0 .7rem; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+  .software-features { margin: 0 0 .9rem; padding-left: 1.1rem; list-style: disc; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+  .software-features li { margin: .15rem 0; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .software-stack .tag { font-size: .7rem; }
+  .software-links { display: flex; flex-wrap: wrap; gap: 1rem; margin: .9rem 0 0; }
+  @media (max-width: 700px) { .software-list { grid-template-columns: 1fr; } }
+</style>

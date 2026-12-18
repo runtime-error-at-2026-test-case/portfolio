@@ -126,3 +126,15 @@
 - **Bugs:** none in existing code. Own code: the first render had no bullet markers (global `list-style: none`). Fixed before commit with `list-style: disc` on the new rule.
 - **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); #18–21.
 - **Next:** P3 — Software projects (FR-06) from the CV, no repo links.
+
+## Day 3 (phase 2) — 19 Dec 2026 (scheduled run, 05:00)
+- **Pre-checks:** working tree clean; `git pull --ff-only` → already up to date; lockfile unchanged, `node_modules` present → no `npm ci`.
+- **Drive drop folder:** no files created after the previous session. **Nothing new.**
+- **Live site:** `/` → **200**; CV `…/cv/mashiyat_zahir_sudha-resume.pdf` → **200**.
+- **Done — P3 Software projects (FR-06, SRS §9 #6):** new `src/data/software-projects.ts` (4 entries, condensed from the CV "Project Details": Tidal full-stack social media app, Food Waste Management System, RUET Medical Center Web Portal, Real-Time Sign Language Detection System — summary, features, stack). New `SoftwareProject` type appended to `types.ts`. New component `src/components/SoftwareProjectList.astro`, styled apart from the research `ProjectCard` (sans-serif headings, "Software project" label, feature bullets, stack tags, two-column list on a surface-coloured band). New home section `#software-projects` ("Engineering / Software projects") placed **after** the research projects section, hidden when the list is empty. Repository/live links render only when `repoUrl`/`liveUrl` are set — none are set.
+- **Choices made unattended:** the name "Tidal" comes from SRS §3.6 (the CV says "Full-Stack Social Media Application"). Hall Dining Management System and Android bKash Clone (SRS §3.6) are **not shown** — they are not on the CV, so there is no description to use. No nav item or new page was added (nav/routes need owner approval); `/projects/` still lists research only. Asked in INPUTS #22–24.
+- **Verified:** `tsc --noEmit` clean. `npm test` (build + checks, base `/`) passes, 11 pages. `SITE_URL=… BASE_PATH=/portfolio` build + `check-site.mjs --base=/portfolio` passes. Built site served by `serve-dist.mjs`: home at 360 / 768 / 1440 px × light / dark = 6 combinations, no horizontal overflow, no element past the viewport, 1 column at 360 px and 2 at 768/1440 px, band colour follows the theme. Screenshot at ~1200 px light.
+- **Bugs:** none found.
+- **SRS §9 update:** #6 (software projects shown separately from research) → **Pass** for the four CV projects (repo links pending owner).
+- **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); repo URLs (#12); #17–24.
+- **Next:** P4 — Competitive programming (ICPC/NCPC, platform + handles; profile links only after INPUTS #8), BongoDev bootcamp certificate, "Mymensingh Regional" on the Math Olympiad award.
