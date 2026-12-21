@@ -9,4 +9,9 @@ export const certifications: Certification[] = [
     date: 'May 2024 – Feb 2025',
     detail: 'Digital Skills for Students programme under the Enhancing Digital Government and Economy (EDGE) project. Certificate issued 17 Feb 2025.',
   },
+  // Added 21 Dec 2026 from the owner-approved CV (no date given there).
+  {
+    title: 'Bootcamp — Cython Programming; DSA with C++ and Python',
+    issuer: 'BongoDev',
+  },
 ];

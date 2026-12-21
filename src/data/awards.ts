@@ -25,7 +25,7 @@ export const awards: Award[] = [
     title: 'Second Runner-up — Regional Mathematical Olympiad 2019',
     organizer: '17th Bangladesh Mathematical Olympiad · Bangladesh Mathematical Olympiad Committee',
     date: '2019',
-    description: 'Higher Secondary category, representing Netrakona Government College.',
+    description: 'Mymensingh Regional round, Higher Secondary category, representing Netrakona Government College.',
     evidence: 'Certificate',
   },
   {

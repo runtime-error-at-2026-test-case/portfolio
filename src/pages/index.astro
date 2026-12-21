@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { awards } from '../data/awards';
 import { certifications } from '../data/certifications';
+import { contests, programmingProfiles } from '../data/competitive-programming';
 import { technicalSkills } from '../data/skills';
 import { softwareProjects } from '../data/software-projects';
 import SoftwareProjectList from '../components/SoftwareProjectList.astro';
@@ -79,6 +80,20 @@ const year = new Date().getFullYear();
   <section class="section" id="awards">
     <div class="container"><SectionHeading eyebrow="Recognition" title="Awards" />
       <ul class="award-list">{awards.map((a) => <li class="award"><div class="award-date">{a.date}</div><div><h3>{a.title}</h3><p>{a.organizer}{a.location ? ' · ' + a.location : ''}</p><p class="award-desc">{a.description}</p>{a.url ? <a class="link-arrow" href={a.url} rel="noopener">{a.sourceLabel ?? 'Source: RUET CSE news'}</a> : a.evidence && <span class="award-evidence">Verified: {a.evidence}</span>}</div></li>)}</ul>
+    </div>
+  </section>
+  )}
+
+  {(contests.length > 0 || programmingProfiles.length > 0) && (
+  <section class="section" id="competitive-programming">
+    <div class="container"><SectionHeading eyebrow="Problem solving" title="Competitive programming" text="Contest participation and online judge handles." />
+      {contests.length > 0 && <ul class="award-list">{contests.map((c) => <li class="award"><div class="award-date">{c.years.join(', ')}</div><div><h3>{c.contest}</h3><p>Participant</p></div></li>)}</ul>}
+      {programmingProfiles.length > 0 && (
+        <div class="cp-profiles">
+          <h3>Online judges</h3>
+          <ul>{programmingProfiles.map((p) => <li><span class="cp-platform">{p.platform}</span>{p.url ? <a href={p.url} rel="noopener">{p.handle}</a> : <span class="cp-handle">{p.handle}</span>}</li>)}</ul>
+        </div>
+      )}
     </div>
   </section>
   )}
@@ -184,4 +199,12 @@ const year = new Date().getFullYear();
   @media (max-width: 700px) { .tech-skill-groups { grid-template-columns: 1fr; } .tech-skill-groups .skill-group:nth-child(2) { border-top: 0; } }
   /* Phase 2 P3: software projects band (additive) */
   .software-band { background: var(--surface); }
+  /* Phase 2 P4: competitive programming (additive) */
+  .cp-profiles { margin-top: 2rem; }
+  .cp-profiles h3 { margin: 0 0 .75rem; font-size: 1.05rem; font-weight: 650; }
+  .cp-profiles ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 2rem; }
+  .cp-profiles li { display: flex; flex-direction: column; padding: .6rem 0; border-top: 1px solid var(--line); min-width: 0; }
+  .cp-platform { color: var(--accent); font-size: .78rem; }
+  .cp-handle, .cp-profiles a { font-size: .95rem; overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .cp-profiles ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

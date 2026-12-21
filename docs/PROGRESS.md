@@ -138,3 +138,16 @@
 - **SRS §9 update:** #6 (software projects shown separately from research) → **Pass** for the four CV projects (repo links pending owner).
 - **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); repo URLs (#12); #17–24.
 - **Next:** P4 — Competitive programming (ICPC/NCPC, platform + handles; profile links only after INPUTS #8), BongoDev bootcamp certificate, "Mymensingh Regional" on the Math Olympiad award.
+
+## Day 4 (phase 2) — 21 Dec 2026 (scheduled run for 05:00, actually started 17:59)
+- **Pre-checks:** working tree clean; `git pull --ff-only` → already up to date; lockfile unchanged, `node_modules` present → no `npm ci`. No session ran on 20 Dec.
+- **Drive drop folder:** no files created after the previous session. **Nothing new.**
+- **Live site:** `/` → **200**; CV `…/cv/mashiyat_zahir_sudha-resume.pdf` → **200**.
+- **Done — P4 Competitive programming (FR-09):** new `src/data/competitive-programming.ts` (`contests`: ICPC 2020–2023, NCPC 2021/2023, National Girls' Programming Contest 2021/2022, Ada Lovelace National Girls' Programming Contest 2021/2022; `programmingProfiles`: Codeforces `_Seeker__`, AtCoder `Sudha_19`, Beecrowd `SUDHA_19`, Toph `Sudha_19`, VJudge `Sudha_1903029`, LeetCode `_seeker__`). The CV's two-column layout made the handle table hard to read, so the platform ↔ handle mapping was checked against a second (raw-order) text extraction. New types `ContestParticipation` and `ProgrammingProfile` were appended to `types.ts`. A new home section `#competitive-programming` ("Problem solving / Competitive programming") sits after Awards and reuses the `.award-list` style for contests. A new `.cp-profiles` grid shows the handles: 3 columns, or 2 at ≤ 700 px. The section is hidden when both lists are empty. Handles are plain text; a link renders only when `url` is set (none are set, INPUTS #8).
+- **Done — BongoDev bootcamp → Certifications:** added to `certifications.ts` as written on the CV. `Certification.date` became optional (the CV gives no date). The existing render prints nothing for a missing date, so its markup is unchanged.
+- **Done — Math Olympiad:** the award description now starts with "Mymensingh Regional round," (data only; title unchanged).
+- **Choices made unattended:** ratings, solved counts and contest counts from the CV are **not** published because they go out of date (INPUTS #26). "Cython-Programming" is kept as on the CV (INPUTS #25). The Srizonshil Medha / AI Art-A-Thon competitions were already on the site as awards, so they were not duplicated.
+- **Verified:** `tsc --noEmit` is clean. `npm test` (build + checks, base `/`) passes, 11 pages. `SITE_URL=… BASE_PATH=/portfolio` build + `check-site.mjs --base=/portfolio` passes. On the built site (served by `serve-dist.mjs`, then stopped), home at 360 / 768 / 1440 px with light and dark both covered (6 combinations): no horizontal overflow, no element of the new section past the viewport, handle grid at 2 / 3 / 3 columns, theme colours applied. The Mymensingh text and the 2 certification entries render. Screenshot at 1440 px light.
+- **Bugs:** none found.
+- **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); #17–27.
+- **Next:** P5 — research detail pages (`research-details.ts` for the thesis and ResSE-U-Net from the CV; results stay `verified: false`).

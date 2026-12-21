@@ -41,7 +41,8 @@ export interface Award {
 export interface Certification {
   title: string;
   issuer: string;
-  date: string; // display string
+  /** Display string. Optional: some entries come from the CV, which gives no date. */
+  date?: string;
   detail?: string;
 }
 
@@ -135,4 +136,17 @@ export interface SoftwareProject {
   repoUrl?: string;
   /** Only set when the owner supplies a real, live deployment URL. */
   liveUrl?: string;
+}
+
+/** FR-09 competitive-programming contest participation (source: owner-approved CV). */
+export interface ContestParticipation {
+  contest: string;
+  years: string[];
+}
+
+/** FR-09 judge/platform handle. `url` only when the owner confirms the profile link (INPUTS #8). */
+export interface ProgrammingProfile {
+  platform: string;
+  handle: string;
+  url?: string;
 }

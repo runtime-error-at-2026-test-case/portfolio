@@ -58,3 +58,12 @@ Four software projects from your CV are now on the home page (section "Software 
 | 22 | **Repository / live URLs** for Tidal (backend + frontend), Food Waste Management, RUET Medical Center Portal, Sign Language Detection. The CV only shows "github-link" placeholders. | Links appear automatically once added (`repoUrl`, `liveUrl`). |
 | 23 | **Hall Dining Management System** and **Android bKash Clone** are listed in the SRS but not on your CV, so they are not shown. Send a 1–2 sentence description + stack if you want them added. | Optional. |
 | 24 | Want a nav entry or a separate page for software projects? Currently "Projects" in the nav goes to the research archive. | Changes nav/routes → needs your OK. |
+
+## Added 21 Dec 2026 — phase 2, Day 4 (competitive programming)
+A "Competitive programming" section is now on the home page, after Awards: ICPC 2020–2023, NCPC 2021/2023, the two girls' contests (2021, 2022), and your six judge handles as plain text. The BongoDev bootcamp is under Certifications, and the Math Olympiad award now says "Mymensingh Regional round". Data lives in `src/data/competitive-programming.ts`.
+
+| # | Question | Notes |
+|---|----------|-------|
+| 25 | Your CV says the BongoDev bootcamp covered **"Cython-Programming"**. Is that right, or should it say **"Python Programming"**? The site copies the CV as written. A date for it would also help. | One-line change in `src/data/certifications.ts`. |
+| 26 | Do you want **ratings, solved counts and contest counts** shown (e.g. Codeforces 873 rating, 257 solved, 54 contests; "375+ problems solved")? They are left out because they go out of date. | Optional. |
+| 27 | Item #8 is still open: confirm the **profile URLs** for the six handles. They become links as soon as a `url` is set. | Codeforces `_Seeker__`, AtCoder `Sudha_19`, Beecrowd `SUDHA_19`, Toph `Sudha_19`, VJudge `Sudha_1903029`, LeetCode `_seeker__`. |
