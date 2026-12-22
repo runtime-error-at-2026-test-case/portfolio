@@ -67,3 +67,12 @@ A "Competitive programming" section is now on the home page, after Awards: ICPC 
 | 25 | Your CV says the BongoDev bootcamp covered **"Cython-Programming"**. Is that right, or should it say **"Python Programming"**? The site copies the CV as written. A date for it would also help. | One-line change in `src/data/certifications.ts`. |
 | 26 | Do you want **ratings, solved counts and contest counts** shown (e.g. Codeforces 873 rating, 257 solved, 54 contests; "375+ problems solved")? They are left out because they go out of date. | Optional. |
 | 27 | Item #8 is still open: confirm the **profile URLs** for the six handles. They become links as soon as a `url` is set. | Codeforces `_Seeker__`, AtCoder `Sudha_19`, Beecrowd `SUDHA_19`, Toph `Sudha_19`, VJudge `Sudha_1903029`, LeetCode `_seeker__`. |
+
+## Added 22 Dec 2026 — phase 2, Day 5 (research detail pages)
+The Bangla character recognition (thesis) and ResSE-U-Net pages now show problem, dataset, preprocessing, method, contributions and evaluation metric names from your CV (plus experimental setup for ResSE-U-Net). **No accuracy values are shown** (item #9 is still open). Data lives in `src/data/research-details.ts`.
+
+| # | Question | Notes |
+|---|----------|-------|
+| 28 | The CV gives **166K images** for the thesis and **140K+ images** for ResSE-U-Net, both on BanglaLekha-Isolated. Are both right (for example, a subset for ResSE-U-Net)? | Each page shows its own CV figure, as "about 166,000" and "more than 140,000". |
+| 29 | Send **motivation, limitations and future work** for both projects, and the **experimental setup** for the thesis (framework, split, optimizer). | The CV does not cover these, so the sections stay hidden. |
+| 30 | **Brain tumor image analysis** is not on your CV, so its detail sections are still empty. Send the facts, or say if you want the page left as it is. | Existing summary is unchanged. |

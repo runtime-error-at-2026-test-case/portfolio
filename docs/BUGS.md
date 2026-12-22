@@ -58,3 +58,8 @@ calculation for both palettes.
 | ID | Sev | Status | Finding |
 |----|-----|--------|---------|
 | B-12 | Low | Fixed 18 Dec 2026 | Home Awards always rendered a link with fixed text "Source: RUET CSE news", so any award without a public web source would get an empty/wrong link. **Fix:** link shown only when `url` is set, label from `sourceLabel` (defaults to the old text, so the existing entry renders identically); otherwise "Verified: Certificate". **Verified:** build + checks, visual check. |
+
+## Phase 2, Day 5 — 22 Dec 2026
+| ID | Sev | Status | Finding |
+|----|-----|--------|---------|
+| B-13 | Low (visual) | Fixed 22 Dec 2026 | "Contributions" and "Links" lists on research detail pages had no bullet markers, so items ran together. Not visible earlier because no page had this data. **Cause:** the global reset removes list styles. **Fix:** `list-style: disc` added to the existing `.rd ul` rule in `ResearchDetailSections.astro` (one property; not a frozen file). **Verified:** computed style is `disc` on both pages at 360/768/1440 px, light and dark; screenshot; build + checks at both bases. |

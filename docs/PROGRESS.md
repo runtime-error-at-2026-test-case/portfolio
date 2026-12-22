@@ -151,3 +151,14 @@
 - **Bugs:** none found.
 - **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); #17–27.
 - **Next:** P5 — research detail pages (`research-details.ts` for the thesis and ResSE-U-Net from the CV; results stay `verified: false`).
+## Day 5 (phase 2) — 22 Dec 2026 (scheduled run for 05:00, actually started 17:52)
+- **Pre-checks:** working tree clean; `git pull --ff-only` → already up to date; `node_modules` present, lockfile unchanged → no `npm ci`. Local `main` was 5 commits ahead of `origin/main` (Days 1–4 of phase 2 and the plan commit are not pushed yet).
+- **Drive drop folder:** no files created after 18 Dec 03:05 local. **Nothing new.**
+- **Live site:** `/` → **200**; CV `…/cv/mashiyat_zahir_sudha-resume.pdf` → **200**.
+- **Done — P5 Research detail pages (FR-04):** filled `src/data/research-details.ts` for `bangla-handwritten-character-recognition` (undergraduate thesis) and `resse-unet` from the CV: problem, dataset, preprocessing, method, contributions, evaluation metric names; experimental setup for ResSE-U-Net only. `brain-tumor-analysis` stays empty (not on the CV). `profile.ts` and `research/[slug].astro` are unchanged.
+- **Choices made unattended:** results are `verified: false` with **no values stored**. The CV's "strong F1-scores" and "competitive with recent state-of-the-art models" are performance claims, so they are left out too. Facts are not shared between the two projects (SRS §3.4). The "Problem" text is worded from the CV's task descriptions, as the CV has no problem statement. Motivation, limitations and future work are not on the CV and stay hidden. Asked in INPUTS #28–30.
+- **Verified:** `tsc --noEmit` clean. `npm test` (base `/`) passes, 11 pages. `SITE_URL=… BASE_PATH=/portfolio` build + `check-site.mjs --base=/portfolio` passes. No built HTML page contains "95.49" or "92%" at either base. On the built site (`serve-dist.mjs`, then stopped), both pages at 360 / 768 / 1440 px × light / dark = 12 combinations: no horizontal overflow, theme applied. The brain tumor page had no overflow and no empty sections. Widths were tested in same-origin iframes. Screenshots of the new sections were viewed in light mode only.
+- **Bugs:** B-13 found and fixed (missing bullet markers on research detail lists), see BUGS.md.
+- **SRS §9 update:** #4 (structured descriptions of approved projects) stays **Partial**: two of three pages now have detail; the brain tumor page and the results wait for the owner.
+- **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); #17–30.
+- **Next:** P6 — write `docs/SEARCH-PROPOSAL.md` (proposal only; build after the owner approves).
