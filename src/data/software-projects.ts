@@ -2,8 +2,9 @@ import type { SoftwareProject } from './types';
 
 // FR-06 software projects (SRS §3.6, ROADMAP phase 2 P3).
 // Source: owner-approved CV `public/cv/mashiyat_zahir_sudha-resume.pdf` ("Project Details"), read 19 Dec 2026.
-// The name "Tidal" comes from SRS §3.6 ("Tidal - Full-stack social media application"); the CV calls it
-// "Full-Stack Social Media Application". Descriptions, stacks and features are condensed from the CV; nothing added.
+// Descriptions, stacks and features are condensed from the CV; nothing added.
+// "Tidal" (SRS §3.6; the CV's "Full-Stack Social Media Application") is an earlier version of Cosmos, so it is not
+// listed separately (owner, 23 Dec 2026).
 // No repository or live links: the CV shows only "github-link" placeholders, and the owner has not given URLs (INPUTS #12).
 // SRS §3.6 also lists Hall Dining Management System and Android bKash Clone; they are not on the CV, so they are
 // left out until the owner describes them.
@@ -21,18 +22,6 @@ export const softwareProjects: SoftwareProject[] = [
       'Picture cropping, and removal of hidden photo details such as location before upload (except GIFs)',
       'Temporary login lock after repeated wrong passwords',
       'Layouts for phone, tablet and desktop; deployed on Vercel, Render and Neon',
-    ],
-  },
-  {
-    name: 'Tidal — full-stack social media application',
-    summary:
-      'A full-stack web application with a Laravel RESTful API backend and a React.js frontend, with the whole application stack deployed.',
-    stack: ['Laravel', 'React.js', 'REST API', 'JWT', 'Cloudinary', 'Tailwind CSS'],
-    features: [
-      'JWT authentication',
-      'Polymorphic like and comment system',
-      'Image uploads with Cloudinary',
-      'Responsive UI built with Tailwind CSS',
     ],
   },
   {

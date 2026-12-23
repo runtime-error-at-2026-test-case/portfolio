@@ -179,3 +179,5 @@
 - **Choices made:** no live or repository link yet (INPUTS #33). Tidal is kept unchanged although it may be an earlier version of the same app (INPUTS #34).
 - **Verified:** `tsc --noEmit` clean. Build + checks pass at `/` and `/portfolio` (11 pages). Home at 360 / 768 / 1440 px × light / dark = 6 combinations: no horizontal overflow, 5 entries. Screenshot at ~1200 px light.
 - **Next:** P7 (unchanged).
+
+- **Follow-up, 23 Dec 2026:** the owner confirmed Tidal is an earlier version of Cosmos and asked to remove it. Entry removed from `software-projects.ts` (4 projects remain); INPUTS #34 closed. Build + checks pass at `/` and `/portfolio`.

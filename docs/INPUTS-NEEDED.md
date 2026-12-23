@@ -91,4 +91,4 @@ Cosmos is now the first entry under Software projects on the home page. Data liv
 | # | Question | Notes |
 |---|----------|-------|
 | 33 | Should Cosmos get a **"Live site" link**? | Set `liveUrl` once you say yes. The code repository is private, so no repository link. |
-| 34 | Is **Tidal** an earlier version of **Cosmos**? | If yes, one entry should go. The CV would still describe the older version. |
+| 34 | ✅ **Tidal is an earlier version of Cosmos** — confirmed 23 Dec 2026; the Tidal entry was removed. | The CV still describes the older version ("Full-Stack Social Media Application", JWT). Update it when you next revise the CV. |
