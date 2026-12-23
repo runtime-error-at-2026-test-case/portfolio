@@ -37,6 +37,12 @@ export const researchInterests = [
     description: 'Segmentation and classification workflows for biomedical image data.',
     topics: ['Segmentation', 'Patient-level evaluation'],
   },
+  {
+    number: '05',
+    title: 'Bangla sign language',
+    description: 'Recognising Bangla signs from a webcam in real time, starting from methods tested on American Sign Language. Work in progress.',
+    topics: ['MediaPipe landmarks', 'CNN-Transformer', 'Bidirectional LSTM', 'Transfer learning', 'PyTorch', 'OpenCV'],
+  },
 ];
 
 export const projects = [

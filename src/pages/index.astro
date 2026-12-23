@@ -193,6 +193,11 @@ const year = new Date().getFullYear();
   .award .award-desc { margin-bottom: .6rem; }
   @media (max-width: 440px) { .award { grid-template-columns: 1fr; gap: .15rem; } }
   .award-evidence { color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
+  /* Fifth research question (additive): full-width row under the original four */
+  .interest:nth-child(4) { border-right: 0; }
+  .interest:nth-child(5) { grid-column: 1 / -1; min-height: auto; border-top: 1px solid var(--line); }
+  .interest:nth-child(5) p { min-height: auto; margin-bottom: 1rem; }
+  @media (max-width: 440px) { .interest:nth-child(5) { border-top: 0; } }
   /* Phase 2 P1: technical skills (additive) */
   .tech-skill-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
   .tech-skill-groups .skill-group:nth-child(2) { border-top: 1px solid var(--line); }

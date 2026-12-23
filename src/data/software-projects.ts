@@ -50,7 +50,7 @@ export const softwareProjects: SoftwareProject[] = [
   {
     name: 'Letstalk — real-time sign language detection',
     summary:
-      'A course project (CSE3200, in progress) that recognises signs from an ordinary webcam and shows them as captions. It covers American Sign Language first; Bangla Sign Language is the next stage.',
+      'A course project (CSE3200, in progress) that recognises signs from an ordinary webcam and shows them as captions. The first model covers American Sign Language; I am now working on Bangla Sign Language.',
     stack: ['Python', 'PyTorch', 'MediaPipe', 'OpenCV', 'CNN-Transformer', 'LSTM'],
     features: [
       'Works from MediaPipe body, hand and face landmarks instead of raw video, so it runs on a laptop CPU',

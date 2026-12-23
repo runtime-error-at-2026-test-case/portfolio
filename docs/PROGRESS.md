@@ -186,3 +186,8 @@
 - **Done:** the "Real-Time Sign Language Detection System" entry in `software-projects.ts` is now "Letstalk — real-time sign language detection", rewritten from the owner's Letstalk report, with the public repository link the owner gave.
 - **Choices made:** the 60.3% / 78.4% accuracy is shown with its conditions (recorded clips, 3 held-out signers). The project is marked "in progress". Not shown: simulated live and correction results, the 75% target, and Bangla accuracy (no model trained). The research-metrics rule for the thesis and ResSE-U-Net is unchanged.
 - **Verified:** `tsc --noEmit` clean; build + checks pass at `/` and `/portfolio`; home at 360 / 768 / 1440 px in light and dark has no horizontal overflow.
+
+## Owner request — 23 Dec 2026 (Bangla sign language in "Questions I'm exploring")
+- **Done:** fifth entry "Bangla sign language" added to `researchInterests` in `profile.ts` (existing four unchanged), with tools and methods as tags. It shows on Home and Research, and in the home page's JSON-LD `knowsAbout`. Additive CSS on Home puts it on its own full-width row. The Letstalk summary now says the Bangla work is under way.
+- **Choices made:** marked "Work in progress" with no Bangla result, because no Bangla model has been trained yet.
+- **Verified:** `tsc --noEmit` clean; build + checks pass at `/` and `/portfolio`; Home and Research at 360 / 768 / 1440 px in light and dark have no horizontal overflow.
