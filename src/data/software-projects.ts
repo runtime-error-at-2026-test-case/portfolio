@@ -7,7 +7,22 @@ import type { SoftwareProject } from './types';
 // No repository or live links: the CV shows only "github-link" placeholders, and the owner has not given URLs (INPUTS #12).
 // SRS §3.6 also lists Hall Dining Management System and Android bKash Clone; they are not on the CV, so they are
 // left out until the owner describes them.
+// Cosmos: source is the owner's technical report (COSMOS-TECHNICAL-REPORT.md, 23 Dec 2026), checked against the code.
+// Its live link waits for the owner's OK (INPUTS #33).
 export const softwareProjects: SoftwareProject[] = [
+  {
+    name: 'Cosmos — private social network',
+    summary:
+      'A space-themed social network where posts are visible only to people connected by an accepted follow request. A React frontend talks to a separate Laravel API backed by PostgreSQL.',
+    stack: ['React.js', 'React Query', 'Tailwind CSS', 'Laravel', 'Sanctum', 'PostgreSQL', 'Cloudinary', 'Docker'],
+    features: [
+      'Follow requests that can be accepted or declined, with post privacy enforced on the server',
+      'Posts with up to 10 pictures, likes and nested comment replies',
+      'Picture cropping, and removal of hidden photo details such as location before upload (except GIFs)',
+      'Temporary login lock after repeated wrong passwords',
+      'Layouts for phone, tablet and desktop; deployed on Vercel, Render and Neon',
+    ],
+  },
   {
     name: 'Tidal — full-stack social media application',
     summary:

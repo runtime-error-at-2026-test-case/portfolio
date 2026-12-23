@@ -173,3 +173,9 @@
 - **Bugs:** none found.
 - **Blocked on owner:** search decision (INPUTS #31–32); email, profile URLs, research metrics (#6–#9); #17–30.
 - **Next:** P7 — quality pass (Lighthouse or equivalent on home + one research page, keyboard spot-check).
+
+## Owner request — 23 Dec 2026 (Cosmos added to Software projects)
+- **Done:** the owner supplied the Cosmos technical report and asked to add it. New first entry in `src/data/software-projects.ts` (summary, 5 features, stack). Data only: no component, page or CSS change.
+- **Choices made:** no live or repository link yet (INPUTS #33). Tidal is kept unchanged although it may be an earlier version of the same app (INPUTS #34).
+- **Verified:** `tsc --noEmit` clean. Build + checks pass at `/` and `/portfolio` (11 pages). Home at 360 / 768 / 1440 px × light / dark = 6 combinations: no horizontal overflow, 5 entries. Screenshot at ~1200 px light.
+- **Next:** P7 (unchanged).

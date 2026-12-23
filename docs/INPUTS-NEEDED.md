@@ -84,3 +84,11 @@ Nothing was built. The plan is in `docs/SEARCH-PROPOSAL.md`.
 |---|----------|-------|
 | 31 | Do you want **site search**? Yes, not now, or no. | The design documents do not ask for it, and the site has only 10 pages, so waiting is fine. A yes also approves its script (the design documents ask for minimal JavaScript) and a new `/search/` page. |
 | 32 | If yes, where should the link go: **header, beside the theme button (recommended)**, a pop-up in the header, or footer only? | Header and footer are frozen files, so this needs your OK. |
+
+## Added 23 Dec 2026 — Cosmos project
+Cosmos is now the first entry under Software projects on the home page. Data lives in `src/data/software-projects.ts`.
+
+| # | Question | Notes |
+|---|----------|-------|
+| 33 | Should Cosmos get a **"Live site" link**? | Set `liveUrl` once you say yes. The code repository is private, so no repository link. |
+| 34 | Is **Tidal** an earlier version of **Cosmos**? | If yes, one entry should go. The CV would still describe the older version. |
