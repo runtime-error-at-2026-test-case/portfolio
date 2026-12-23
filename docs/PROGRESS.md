@@ -162,3 +162,14 @@
 - **SRS §9 update:** #4 (structured descriptions of approved projects) stays **Partial**: two of three pages now have detail; the brain tumor page and the results wait for the owner.
 - **Blocked on owner:** email, profile URLs, research metrics (INPUTS #6–#9); #17–30.
 - **Next:** P6 — write `docs/SEARCH-PROPOSAL.md` (proposal only; build after the owner approves).
+
+## Day 6 (phase 2) — 23 Dec 2026 (scheduled run for 05:00, actually started 11:27)
+- **Pre-checks:** working tree clean; `git pull --ff-only` → already up to date; `node_modules` present, lockfile unchanged → no `npm ci`. Local `main` was 6 commits ahead of `origin/main`, so the phase-2 work of Days 1–5 is not on the live site yet.
+- **Drive drop folder:** only the 8 certificate photos uploaded on 18 Dec 03:01 local, already processed. **Nothing new.**
+- **Live site:** `/` → **200**; CV `…/cv/mashiyat_zahir_sudha-resume.pdf` → **200**.
+- **Done — P6 Site search, proposal only:** new `docs/SEARCH-PROPOSAL.md`. It recommends a `/search/` page with an index made from the built pages, no new dependency, and script on that page only. No file in `src/`, `scripts/` or `package.json` changed.
+- **Findings:** a text search of the seven design PDFs found no requirement for site search, and CLD §9.3 / ADR-16 limit browser scripts, so the feature needs the owner's approval. A throwaway prototype (not in the repo) on the real build gave 50 records, 19.7 KB, 5.3 KB gzip. It also showed that hyphens must be ignored ("unet" found nothing until then).
+- **Verified:** `npm test` (build + checks, base `/`) passes, 11 pages. `SITE_URL=… BASE_PATH=/portfolio` build + `check-site.mjs --base=/portfolio` passes. `tsc --noEmit` is clean. Built pages at both bases contain no "95.49". No browser check, because nothing visual changed.
+- **Bugs:** none found.
+- **Blocked on owner:** search decision (INPUTS #31–32); email, profile URLs, research metrics (#6–#9); #17–30.
+- **Next:** P7 — quality pass (Lighthouse or equivalent on home + one research page, keyboard spot-check).

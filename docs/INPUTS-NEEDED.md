@@ -76,3 +76,11 @@ The Bangla character recognition (thesis) and ResSE-U-Net pages now show problem
 | 28 | The CV gives **166K images** for the thesis and **140K+ images** for ResSE-U-Net, both on BanglaLekha-Isolated. Are both right (for example, a subset for ResSE-U-Net)? | Each page shows its own CV figure, as "about 166,000" and "more than 140,000". |
 | 29 | Send **motivation, limitations and future work** for both projects, and the **experimental setup** for the thesis (framework, split, optimizer). | The CV does not cover these, so the sections stay hidden. |
 | 30 | **Brain tumor image analysis** is not on your CV, so its detail sections are still empty. Send the facts, or say if you want the page left as it is. | Existing summary is unchanged. |
+
+## Added 23 Dec 2026 — phase 2, Day 6 (site search proposal)
+Nothing was built. The plan is in `docs/SEARCH-PROPOSAL.md`.
+
+| # | Question | Notes |
+|---|----------|-------|
+| 31 | Do you want **site search**? Yes, not now, or no. | The design documents do not ask for it, and the site has only 10 pages, so waiting is fine. A yes also approves its script (the design documents ask for minimal JavaScript) and a new `/search/` page. |
+| 32 | If yes, where should the link go: **header, beside the theme button (recommended)**, a pop-up in the header, or footer only? | Header and footer are frozen files, so this needs your OK. |
