@@ -181,3 +181,8 @@
 - **Next:** P7 (unchanged).
 
 - **Follow-up, 23 Dec 2026:** the owner confirmed Tidal is an earlier version of Cosmos and asked to remove it. Entry removed from `software-projects.ts` (4 projects remain); INPUTS #34 closed. Build + checks pass at `/` and `/portfolio`.
+
+## Owner request — 23 Dec 2026 (Sign language project details)
+- **Done:** the "Real-Time Sign Language Detection System" entry in `software-projects.ts` is now "Letstalk — real-time sign language detection", rewritten from the owner's Letstalk report, with the public repository link the owner gave.
+- **Choices made:** the 60.3% / 78.4% accuracy is shown with its conditions (recorded clips, 3 held-out signers). The project is marked "in progress". Not shown: simulated live and correction results, the 75% target, and Bangla accuracy (no model trained). The research-metrics rule for the thesis and ResSE-U-Net is unchanged.
+- **Verified:** `tsc --noEmit` clean; build + checks pass at `/` and `/portfolio`; home at 360 / 768 / 1440 px in light and dark has no horizontal overflow.

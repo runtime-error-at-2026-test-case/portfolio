@@ -63,3 +63,8 @@ calculation for both palettes.
 | ID | Sev | Status | Finding |
 |----|-----|--------|---------|
 | B-13 | Low (visual) | Fixed 22 Dec 2026 | "Contributions" and "Links" lists on research detail pages had no bullet markers, so items ran together. Not visible earlier because no page had this data. **Cause:** the global reset removes list styles. **Fix:** `list-style: disc` added to the existing `.rd ul` rule in `ResearchDetailSections.astro` (one property; not a frozen file). **Verified:** computed style is `disc` on both pages at 360/768/1440 px, light and dark; screenshot; build + checks at both bases. |
+
+## Owner request — 23 Dec 2026
+| ID | Sev | Status | Finding |
+|----|-----|--------|---------|
+| B-14 | Low (visual) | Fixed 23 Dec 2026 | Software project links showed two arrows ("Repository ↗ ↗"). Not visible earlier because no project had a link. **Cause:** `.link-arrow` already adds an arrow, and `SoftwareProjectList.astro` added another. **Fix:** removed the extra arrow from the component. **Verified:** build + checks at both bases, built page. |

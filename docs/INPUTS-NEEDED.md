@@ -92,3 +92,4 @@ Cosmos is now the first entry under Software projects on the home page. Data liv
 |---|----------|-------|
 | 33 | Should Cosmos get a **"Live site" link**? | Set `liveUrl` once you say yes. The code repository is private, so no repository link. |
 | 34 | ✅ **Tidal is an earlier version of Cosmos** — confirmed 23 Dec 2026; the Tidal entry was removed. | The CV still describes the older version ("Full-Stack Social Media Application", JWT). Update it when you next revise the CV. |
+| 35 | **Letstalk:** send the new accuracy when the ISLR + PopSign run, the webcam test or a Bangla model is finished. | The site shows 60.3% top-1 / 78.4% top-5 (23 Dec 2026). |

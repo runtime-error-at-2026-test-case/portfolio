@@ -15,8 +15,8 @@ const { projects } = Astro.props;
       <div class="tag-row software-stack">{p.stack.map((s) => <span class="tag">{s}</span>)}</div>
       {(p.repoUrl || p.liveUrl) && (
         <p class="software-links">
-          {p.repoUrl && <a class="link-arrow" href={p.repoUrl} rel="noopener">Repository <span aria-hidden="true">↗</span></a>}
-          {p.liveUrl && <a class="link-arrow" href={p.liveUrl} rel="noopener">Live site <span aria-hidden="true">↗</span></a>}
+          {p.repoUrl && <a class="link-arrow" href={p.repoUrl} rel="noopener">Repository</a>}
+          {p.liveUrl && <a class="link-arrow" href={p.liveUrl} rel="noopener">Live site</a>}
         </p>
       )}
     </li>

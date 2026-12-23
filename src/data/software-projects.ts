@@ -5,7 +5,7 @@ import type { SoftwareProject } from './types';
 // Descriptions, stacks and features are condensed from the CV; nothing added.
 // "Tidal" (SRS §3.6; the CV's "Full-Stack Social Media Application") is an earlier version of Cosmos, so it is not
 // listed separately (owner, 23 Dec 2026).
-// No repository or live links: the CV shows only "github-link" placeholders, and the owner has not given URLs (INPUTS #12).
+// Links appear only where the owner gave a URL (Letstalk); the CV shows only "github-link" placeholders (INPUTS #12).
 // SRS §3.6 also lists Hall Dining Management System and Android bKash Clone; they are not on the CV, so they are
 // left out until the owner describes them.
 // Cosmos: source is the owner's technical report (COSMOS-TECHNICAL-REPORT.md, 23 Dec 2026), checked against the code.
@@ -46,10 +46,19 @@ export const softwareProjects: SoftwareProject[] = [
       'Dynamic content and responsive design',
     ],
   },
+  // Source: owner's Letstalk report (23 Dec 2026). Update the accuracy when a newer model is confirmed by the owner.
   {
-    name: 'Real-Time Sign Language Detection System',
-    summary: 'A machine learning application that converts sign language to text instantly, for easier communication over live video.',
-    stack: ['Python', 'LSTM', 'OpenCV', 'MediaPipe'],
-    features: ['MediaPipe hand tracking and feature extraction', 'LSTM model for sign recognition', 'Real-time text output over live video'],
+    name: 'Letstalk — real-time sign language detection',
+    summary:
+      'A course project (CSE3200, in progress) that recognises signs from an ordinary webcam and shows them as captions. It covers American Sign Language first; Bangla Sign Language is the next stage.',
+    stack: ['Python', 'PyTorch', 'MediaPipe', 'OpenCV', 'CNN-Transformer', 'LSTM'],
+    features: [
+      'Works from MediaPipe body, hand and face landmarks instead of raw video, so it runs on a laptop CPU',
+      'CNN-Transformer compared with an LSTM baseline, using 94,477 clips of 250 signs (Google ISLR dataset)',
+      'Current accuracy on recorded clips: 60.3% top-1 and 78.4% top-5, for 3 signers kept out of training (LSTM baseline: 56.6% top-1)',
+      'Detects where each sign starts and ends in live video, and shows a word only when the model is confident enough',
+      'Can read captions aloud and learn from user corrections',
+    ],
+    repoUrl: 'https://github.com/runtime-error-at-2026-test-case/Letstalk',
   },
 ];
